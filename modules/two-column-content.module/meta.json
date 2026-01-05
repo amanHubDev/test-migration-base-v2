@@ -1,0 +1,22 @@
+{
+  "global" : false,
+  "content_types" : [ "LANDING_PAGE", "SITE_PAGE", "BLOG_LISTING", "BLOG_POST" ],
+  "icon" : "fontawesome-5.14.0:Columns:SOLID",
+  "host_template_types" : [ "PAGE", "BLOG_POST", "BLOG_LISTING" ],
+  "module_id" : 169631263746,
+  "js_assets" : [ {
+    "autoload" : true,
+    "path" : "../../js/plugins/parallax.js",
+    "name" : "parallax.js"
+  }, {
+    "autoload" : true,
+    "path" : "../../js/plugins/purecounter_vanilla.js",
+    "name" : "purecounter_vanilla.js"
+  }, {
+    "autoload" : true,
+    "path" : "../../js/plugins/isotop.js",
+    "name" : "isotop.js"
+  } ],
+  "label" : "Two Column Content",
+  "is_available_for_new_content" : true
+}

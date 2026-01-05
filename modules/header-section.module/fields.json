@@ -1,0 +1,2992 @@
+[ {
+  "id" : "aa10e9ed-00e3-c56d-cc68-b039239d7323",
+  "name" : "alert_section",
+  "display_width" : null,
+  "label" : "Alert Section",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "3a54994a-19a2-609e-3e16-640067540c37",
+    "name" : "alert_message_text",
+    "display_width" : null,
+    "label" : "Alert Message Text",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : null,
+      "controlling_field_path" : "alert_section.remove_section",
+      "controlling_value_regex" : "false",
+      "property" : null,
+      "operator" : "EQUAL",
+      "access" : null
+    },
+    "type" : "richtext",
+    "default" : "<p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour believable.</p>"
+  }, {
+    "id" : "42738199-fa01-5083-05ff-72831bf75262",
+    "name" : "remove_section",
+    "display_width" : null,
+    "label" : "Remove Section",
+    "required" : false,
+    "locked" : false,
+    "display" : "checkbox",
+    "type" : "boolean",
+    "default" : false
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "default" : {
+    "alert_message_text" : "<p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour believable.</p>",
+    "remove_section" : false
+  }
+}, {
+  "id" : "7377e327-f6a2-836e-4514-0f11ba82db16",
+  "name" : "top_section",
+  "display_width" : null,
+  "label" : "Top Section",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "28587e3c-e3f0-a41e-f1ed-5f4ccdc311d4",
+    "name" : "social_icons",
+    "display_width" : null,
+    "label" : "Social Icons",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : null,
+      "controlling_field_path" : "top_section.remove_section",
+      "controlling_value_regex" : "false",
+      "property" : null,
+      "operator" : "EQUAL",
+      "access" : null
+    },
+    "children" : [ {
+      "id" : "4e8947a2-622a-f883-f74c-0233b2bc65c5",
+      "name" : "include_social_share",
+      "display_width" : null,
+      "label" : "Include Social share",
+      "required" : false,
+      "locked" : false,
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : true
+    }, {
+      "id" : "bde4c40a-f8cc-71bb-5888-f8dd4bf71a6d",
+      "name" : "social_item",
+      "display_width" : null,
+      "label" : "Social Item",
+      "required" : false,
+      "locked" : false,
+      "occurrence" : {
+        "min" : null,
+        "max" : null,
+        "sorting_label_field" : "6952162a-1ba4-b7dd-0de9-87fdfd64e950",
+        "default" : 1
+      },
+      "visibility" : {
+        "controlling_field" : "4e8947a2-622a-f883-f74c-0233b2bc65c5",
+        "controlling_field_path" : null,
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "children" : [ {
+        "id" : "b60a272a-888a-7e87-8784-c204f40d8541",
+        "name" : "select_icon_type",
+        "display_width" : null,
+        "label" : "Select Icon Type",
+        "required" : true,
+        "locked" : false,
+        "display" : "select",
+        "choices" : [ [ "image", "Image" ], [ "icon", "Icon" ] ],
+        "multiple" : false,
+        "reordering_enabled" : true,
+        "preset" : null,
+        "type" : "choice",
+        "default" : "icon"
+      }, {
+        "id" : "c3cc8551-da60-0304-d037-33bd0376c1e4",
+        "name" : "image",
+        "display_width" : null,
+        "label" : "Image",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : null,
+          "controlling_field_path" : "top_section.social_icons.social_item.select_icon_type",
+          "controlling_value_regex" : "image",
+          "property" : null,
+          "operator" : "EQUAL",
+          "access" : null
+        },
+        "responsive" : true,
+        "resizable" : false,
+        "show_loading" : false,
+        "type" : "image",
+        "default" : {
+          "size_type" : "auto",
+          "src" : "",
+          "alt" : null,
+          "loading" : "lazy"
+        }
+      }, {
+        "id" : "6952162a-1ba4-b7dd-0de9-87fdfd64e950",
+        "name" : "icon_field_2",
+        "display_width" : null,
+        "label" : "Icon",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : null,
+          "controlling_field_path" : "top_section.social_icons.social_item.select_icon_type",
+          "controlling_value_regex" : "icon",
+          "property" : null,
+          "operator" : "EQUAL",
+          "access" : null
+        },
+        "icon_set" : "fontawesome-5.14.0",
+        "type" : "icon",
+        "default" : {
+          "name" : "Facebook F",
+          "unicode" : "f39e",
+          "type" : "REGULAR"
+        }
+      }, {
+        "id" : "16c86503-5cda-7f40-4595-760c5a9968bc",
+        "name" : "link_field",
+        "display_width" : null,
+        "label" : "Link",
+        "required" : false,
+        "locked" : false,
+        "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG" ],
+        "show_advanced_rel_options" : false,
+        "type" : "link",
+        "default" : {
+          "url" : {
+            "content_id" : null,
+            "type" : "EXTERNAL",
+            "href" : ""
+          },
+          "open_in_new_tab" : false,
+          "no_follow" : false
+        }
+      } ],
+      "tab" : "CONTENT",
+      "expanded" : false,
+      "group_occurrence_meta" : null,
+      "type" : "group",
+      "default" : [ {
+        "select_icon_type" : "icon",
+        "image" : {
+          "size_type" : "auto",
+          "src" : "",
+          "alt" : null,
+          "loading" : "lazy"
+        },
+        "icon_field_2" : {
+          "name" : "Facebook F",
+          "unicode" : "f39e",
+          "type" : "REGULAR"
+        },
+        "link_field" : {
+          "url" : {
+            "content_id" : null,
+            "type" : "EXTERNAL",
+            "href" : ""
+          },
+          "open_in_new_tab" : false,
+          "no_follow" : false
+        }
+      } ]
+    }, {
+      "id" : "87256e88-b533-cd19-d6b4-5a16af7c186d",
+      "name" : "hide_at_desktop",
+      "display_width" : null,
+      "label" : "Hide At Desktop",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "top_section.social_icons.include_social_share",
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : false
+    }, {
+      "id" : "1eeed888-42cd-feaa-16c6-a72401ea8560",
+      "name" : "hide_at_mobile",
+      "display_width" : null,
+      "label" : "Hide At Mobile",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "top_section.social_icons.include_social_share",
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : false
+    } ],
+    "tab" : "CONTENT",
+    "expanded" : false,
+    "group_occurrence_meta" : null,
+    "type" : "group",
+    "default" : {
+      "include_social_share" : true,
+      "social_item" : [ {
+        "select_icon_type" : "icon",
+        "image" : {
+          "size_type" : "auto",
+          "src" : "",
+          "alt" : null,
+          "loading" : "lazy"
+        },
+        "icon_field_2" : {
+          "name" : "Facebook F",
+          "unicode" : "f39e",
+          "type" : "REGULAR"
+        },
+        "link_field" : {
+          "url" : {
+            "content_id" : null,
+            "type" : "EXTERNAL",
+            "href" : ""
+          },
+          "open_in_new_tab" : false,
+          "no_follow" : false
+        }
+      } ],
+      "hide_at_desktop" : false,
+      "hide_at_mobile" : false
+    }
+  }, {
+    "id" : "ef078d55-1775-79d7-7c2c-5f3da5858714",
+    "name" : "address_section",
+    "display_width" : null,
+    "label" : "Address Section",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : null,
+      "controlling_field_path" : "top_section.remove_section",
+      "controlling_value_regex" : "false",
+      "property" : null,
+      "operator" : "EQUAL",
+      "access" : null
+    },
+    "children" : [ {
+      "id" : "840b2c75-9a9c-fac6-6955-4b6788680399",
+      "name" : "icon_field_1",
+      "display_width" : null,
+      "label" : "Icon",
+      "required" : false,
+      "locked" : false,
+      "icon_set" : "fontawesome-5.14.0",
+      "type" : "icon",
+      "default" : {
+        "name" : "Address Book",
+        "unicode" : "f2b9",
+        "type" : "SOLID"
+      }
+    }, {
+      "id" : "8b6f9856-44fb-6e81-31ee-f9dd5be3acb8",
+      "name" : "text_field",
+      "display_width" : null,
+      "label" : "Text",
+      "required" : false,
+      "locked" : false,
+      "validation_regex" : "",
+      "allow_new_line" : false,
+      "show_emoji_picker" : false,
+      "type" : "text",
+      "default" : "4140 Parker Ave, St. Louis, MO 63116"
+    }, {
+      "id" : "e4ee5d7b-067b-d6a6-3e98-aa62bd8588c7",
+      "name" : "hide_at_desktop",
+      "display_width" : null,
+      "label" : "Hide At Desktop",
+      "required" : false,
+      "locked" : false,
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : false
+    }, {
+      "id" : "6af73f87-75b6-81f6-91f2-026e1a068b4b",
+      "name" : "hide_at_mobile",
+      "display_width" : null,
+      "label" : "Hide At Mobile",
+      "required" : false,
+      "locked" : false,
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : false
+    } ],
+    "tab" : "CONTENT",
+    "expanded" : false,
+    "group_occurrence_meta" : null,
+    "type" : "group",
+    "default" : {
+      "icon_field_1" : {
+        "name" : "Address Book",
+        "unicode" : "f2b9",
+        "type" : "SOLID"
+      },
+      "text_field" : "4140 Parker Ave, St. Louis, MO 63116",
+      "hide_at_desktop" : false,
+      "hide_at_mobile" : false
+    }
+  }, {
+    "id" : "b2887fda-8293-8911-0256-29c512664680",
+    "name" : "contact_section",
+    "display_width" : null,
+    "label" : "Contact Section",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : null,
+      "controlling_field_path" : "top_section.remove_section",
+      "controlling_value_regex" : "false",
+      "property" : null,
+      "operator" : "EQUAL",
+      "access" : null
+    },
+    "children" : [ {
+      "id" : "522b39cd-ab58-d8d2-18f1-3dbfe4a5809c",
+      "name" : "icon_field",
+      "display_width" : null,
+      "label" : "Icon",
+      "required" : false,
+      "locked" : false,
+      "icon_set" : "fontawesome-5.14.0",
+      "type" : "icon",
+      "default" : {
+        "name" : "Alternate Phone",
+        "unicode" : "f879",
+        "type" : "SOLID"
+      }
+    }, {
+      "id" : "1540c332-3845-4b05-e8e0-930e18ae41ea",
+      "name" : "text_field",
+      "display_width" : null,
+      "label" : "Phone Number",
+      "required" : false,
+      "locked" : false,
+      "validation_regex" : "",
+      "allow_new_line" : false,
+      "show_emoji_picker" : false,
+      "type" : "text",
+      "default" : "(207) 555-0119"
+    }, {
+      "id" : "fd17a363-0a95-4869-89e9-f1309d1e9cc6",
+      "name" : "hide_at_desktop",
+      "display_width" : null,
+      "label" : "Hide At Desktop",
+      "required" : false,
+      "locked" : false,
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : false
+    }, {
+      "id" : "7a088ff3-dcf1-17e7-92f1-0ed8aa8bcd67",
+      "name" : "hide_at_mobile",
+      "display_width" : null,
+      "label" : "Hide At Mobile",
+      "required" : false,
+      "locked" : false,
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : false
+    } ],
+    "tab" : "CONTENT",
+    "expanded" : false,
+    "group_occurrence_meta" : null,
+    "type" : "group",
+    "default" : {
+      "icon_field" : {
+        "name" : "Alternate Phone",
+        "unicode" : "f879",
+        "type" : "SOLID"
+      },
+      "text_field" : "(207) 555-0119",
+      "hide_at_desktop" : false,
+      "hide_at_mobile" : false
+    }
+  }, {
+    "id" : "0dc5164a-d8c5-2142-5d1a-42eecd5c53fb",
+    "name" : "language",
+    "display_width" : null,
+    "label" : "Language Switcher",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : null,
+      "controlling_field_path" : "top_section.remove_section",
+      "controlling_value_regex" : "false",
+      "property" : null,
+      "operator" : "EQUAL",
+      "access" : null
+    },
+    "children" : [ {
+      "id" : "836c1549-2271-1ab2-1add-661685904fa3",
+      "name" : "include_language_swicher",
+      "display_width" : null,
+      "label" : "Include Language Switcher",
+      "required" : false,
+      "locked" : false,
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : true
+    }, {
+      "id" : "9a4ab26e-db51-c082-e53c-4b469c07ca71",
+      "name" : "hide_at_desktop",
+      "display_width" : null,
+      "label" : "Hide At Desktop",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "top_section.language.include_language_swicher",
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : false
+    }, {
+      "id" : "b879c2de-6b51-d385-cfc7-8ddf2324ecd5",
+      "name" : "Display_mode",
+      "display_width" : null,
+      "label" : "Display Mode",
+      "help_text" : "The language of the text in the language switcher. PageLang means the names of languages will display in the language of the page the switcher is on. Localized means the name of each language will display in that language. Hybrid is a combination of the two.",
+      "required" : true,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : "836c1549-2271-1ab2-1add-661685904fa3",
+        "controlling_field_path" : null,
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "display" : "select",
+      "choices" : [ [ "localized", "Localized" ], [ "PageLang", "PageLang" ], [ "Hybrid", "Hybrid" ] ],
+      "multiple" : false,
+      "reordering_enabled" : true,
+      "preset" : null,
+      "type" : "choice",
+      "default" : "localized"
+    } ],
+    "tab" : "CONTENT",
+    "expanded" : false,
+    "group_occurrence_meta" : null,
+    "type" : "group",
+    "default" : {
+      "include_language_swicher" : true,
+      "hide_at_desktop" : false,
+      "Display_mode" : "localized"
+    }
+  }, {
+    "id" : "f266aea8-bdfc-426e-ffe2-3c18c84aca22",
+    "name" : "site_search_input",
+    "display_width" : null,
+    "label" : "Search",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : null,
+      "controlling_field_path" : "top_section.remove_section",
+      "controlling_value_regex" : "false",
+      "property" : null,
+      "operator" : "EQUAL",
+      "access" : null
+    },
+    "children" : [ {
+      "id" : "fb0feb62-af88-9197-4c7a-a669e9976120",
+      "name" : "include_search",
+      "display_width" : null,
+      "label" : "Include search",
+      "required" : false,
+      "locked" : false,
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : true
+    }, {
+      "id" : "49e5692e-721c-af39-0680-52cf1ce9e5bc",
+      "name" : "hide_at_desktop",
+      "display_width" : null,
+      "label" : "Hide At Desktop",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "top_section.site_search_input.include_search",
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : false
+    }, {
+      "id" : "e9b41318-e91a-22ea-1ceb-ba57f622f02b",
+      "name" : "field_label",
+      "display_width" : null,
+      "label" : "Label text",
+      "required" : false,
+      "locked" : false,
+      "validation_regex" : "",
+      "visibility" : {
+        "controlling_field" : "fb0feb62-af88-9197-4c7a-a669e9976120",
+        "controlling_field_path" : null,
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "allow_new_line" : false,
+      "show_emoji_picker" : false,
+      "type" : "text"
+    }, {
+      "id" : "761afdd3-76d1-7b6c-2fba-85de3bb112ef",
+      "name" : "placeholder_text",
+      "display_width" : null,
+      "label" : "Placeholder Text",
+      "required" : false,
+      "locked" : false,
+      "validation_regex" : "",
+      "visibility" : {
+        "controlling_field" : "fb0feb62-af88-9197-4c7a-a669e9976120",
+        "controlling_field_path" : null,
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "allow_new_line" : false,
+      "show_emoji_picker" : false,
+      "type" : "text"
+    }, {
+      "id" : "27dbb09b-0e74-f3e5-c224-f0e30bb47b40",
+      "name" : "include_search_button",
+      "display_width" : null,
+      "label" : "Include Search Button",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : "fb0feb62-af88-9197-4c7a-a669e9976120",
+        "controlling_field_path" : null,
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : true
+    }, {
+      "id" : "6f086dca-0aa3-33dd-718c-925ef623c14a",
+      "name" : "content_types",
+      "display_width" : null,
+      "label" : "Search results include",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : "fb0feb62-af88-9197-4c7a-a669e9976120",
+        "controlling_field_path" : null,
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "children" : [ {
+        "id" : "38168ad0-3ae1-cdca-83dc-9d7e6083cc95",
+        "name" : "website_pages",
+        "display_width" : null,
+        "label" : "Website pages",
+        "required" : false,
+        "locked" : false,
+        "display" : "checkbox",
+        "type" : "boolean",
+        "default" : true
+      }, {
+        "id" : "8173c03e-290f-ce90-ed15-5869d2ac3a8b",
+        "name" : "landing_pages",
+        "display_width" : null,
+        "label" : "Landing pages",
+        "required" : false,
+        "locked" : false,
+        "display" : "checkbox",
+        "type" : "boolean",
+        "default" : false
+      }, {
+        "id" : "adc2650f-b8ae-ce1a-7fd6-a5dc8342d8bc",
+        "name" : "blog_posts",
+        "display_width" : null,
+        "label" : "Blog posts",
+        "required" : false,
+        "locked" : false,
+        "display" : "checkbox",
+        "type" : "boolean",
+        "default" : true
+      }, {
+        "id" : "8252c3b2-9a5e-29e9-4db5-4930b0619f30",
+        "name" : "knowledge_articles",
+        "display_width" : null,
+        "label" : "Knowledge articles",
+        "required" : false,
+        "locked" : false,
+        "display" : "checkbox",
+        "type" : "boolean",
+        "default" : false
+      } ],
+      "tab" : "CONTENT",
+      "expanded" : false,
+      "group_occurrence_meta" : null,
+      "type" : "group",
+      "default" : {
+        "website_pages" : true,
+        "landing_pages" : false,
+        "blog_posts" : true,
+        "knowledge_articles" : false
+      }
+    }, {
+      "id" : "a8b4442b-bb0f-6a92-f20e-8373494051c5",
+      "name" : "include_additional_content",
+      "display_width" : null,
+      "label" : "Include Additional Content",
+      "required" : false,
+      "locked" : false,
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : false
+    }, {
+      "id" : "1871eb13-d761-5c7d-4842-22b388331e62",
+      "name" : "content_group",
+      "display_width" : null,
+      "label" : "Content Group",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : "a8b4442b-bb0f-6a92-f20e-8373494051c5",
+        "controlling_field_path" : null,
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "children" : [ {
+        "id" : "33b67807-1820-7899-a024-a5b6b2d2ef83",
+        "name" : "content",
+        "display_width" : null,
+        "label" : "Content",
+        "required" : false,
+        "locked" : false,
+        "type" : "richtext",
+        "default" : "<p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour believable.</p>"
+      }, {
+        "id" : "6c1b0d7b-26e5-23f1-6197-8125a6f6e127",
+        "name" : "button_group",
+        "display_width" : null,
+        "label" : "Button Group",
+        "required" : false,
+        "locked" : false,
+        "occurrence" : {
+          "min" : null,
+          "max" : null,
+          "sorting_label_field" : "b364b5b8-dcd1-8f5e-3213-5bc1ca994259",
+          "default" : 1
+        },
+        "children" : [ {
+          "id" : "710c2ef4-bbc0-14a8-b62f-5049dc47568d",
+          "name" : "select_button_type",
+          "display_width" : null,
+          "label" : "Select Button Type",
+          "required" : true,
+          "locked" : false,
+          "display" : "select",
+          "choices" : [ [ "std", "Standard" ], [ "cta", "Call To Action" ] ],
+          "multiple" : false,
+          "reordering_enabled" : true,
+          "preset" : null,
+          "type" : "choice",
+          "default" : "std"
+        }, {
+          "id" : "11987fc1-6048-e622-8482-a0ec0b2f586d",
+          "name" : "select_button_theme",
+          "display_width" : null,
+          "label" : "Select Button Theme",
+          "required" : true,
+          "locked" : false,
+          "visibility" : {
+            "controlling_field" : "710c2ef4-bbc0-14a8-b62f-5049dc47568d",
+            "controlling_field_path" : null,
+            "controlling_value_regex" : "std",
+            "property" : null,
+            "operator" : "EQUAL",
+            "access" : null
+          },
+          "display" : "select",
+          "choices" : [ [ "hs-button", "Primary" ], [ "hs-sec-btn", "Secondary" ] ],
+          "multiple" : false,
+          "reordering_enabled" : true,
+          "preset" : null,
+          "type" : "choice",
+          "default" : "hs-button"
+        }, {
+          "id" : "3d0f768e-aa47-9236-b67d-b7cee8c3dc53",
+          "name" : "button_text",
+          "display_width" : null,
+          "label" : "Button Text",
+          "required" : false,
+          "locked" : false,
+          "validation_regex" : "",
+          "visibility" : {
+            "controlling_field" : "710c2ef4-bbc0-14a8-b62f-5049dc47568d",
+            "controlling_field_path" : null,
+            "controlling_value_regex" : "std",
+            "property" : null,
+            "operator" : "EQUAL",
+            "access" : null
+          },
+          "allow_new_line" : false,
+          "show_emoji_picker" : false,
+          "type" : "text",
+          "default" : "Button Text"
+        }, {
+          "id" : "339a9d57-f583-3483-d2e8-e923cceb965f",
+          "name" : "button_link",
+          "display_width" : null,
+          "label" : "Button Link",
+          "required" : false,
+          "locked" : false,
+          "visibility" : {
+            "controlling_field" : "710c2ef4-bbc0-14a8-b62f-5049dc47568d",
+            "controlling_field_path" : null,
+            "controlling_value_regex" : "std",
+            "property" : null,
+            "operator" : "EQUAL",
+            "access" : null
+          },
+          "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG" ],
+          "show_advanced_rel_options" : false,
+          "type" : "link",
+          "default" : {
+            "url" : {
+              "content_id" : null,
+              "type" : "EXTERNAL",
+              "href" : ""
+            },
+            "open_in_new_tab" : false,
+            "no_follow" : false
+          }
+        }, {
+          "id" : "9ace5f92-70ca-0741-44a2-2c591aea3677",
+          "name" : "cta_field",
+          "display_width" : null,
+          "label" : "CTA",
+          "required" : false,
+          "locked" : false,
+          "visibility" : {
+            "controlling_field" : "710c2ef4-bbc0-14a8-b62f-5049dc47568d",
+            "controlling_field_path" : null,
+            "controlling_value_regex" : "cta",
+            "property" : null,
+            "operator" : "EQUAL",
+            "access" : null
+          },
+          "type" : "cta"
+        }, {
+          "id" : "0ad7e465-9276-062d-084a-72060c4e5999",
+          "name" : "bookmark_id",
+          "display_width" : null,
+          "label" : "Bookmark Id",
+          "required" : false,
+          "locked" : false,
+          "validation_regex" : "",
+          "visibility" : {
+            "controlling_field" : "339a9d57-f583-3483-d2e8-e923cceb965f",
+            "controlling_field_path" : null,
+            "controlling_value_regex" : "CONTENT",
+            "property" : null,
+            "operator" : "MATCHES_REGEX",
+            "access" : null
+          },
+          "allow_new_line" : false,
+          "show_emoji_picker" : false,
+          "type" : "text"
+        } ],
+        "tab" : "CONTENT",
+        "expanded" : false,
+        "group_occurrence_meta" : null,
+        "type" : "group",
+        "default" : [ {
+          "select_button_type" : "std",
+          "select_button_theme" : "hs-button",
+          "button_text" : "Button Text",
+          "button_link" : {
+            "url" : {
+              "content_id" : null,
+              "type" : "EXTERNAL",
+              "href" : ""
+            },
+            "open_in_new_tab" : false,
+            "no_follow" : false
+          }
+        } ]
+      } ],
+      "tab" : "CONTENT",
+      "expanded" : false,
+      "group_occurrence_meta" : null,
+      "type" : "group",
+      "default" : {
+        "content" : "<p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour believable.</p>",
+        "button_group" : [ {
+          "select_button_type" : "std",
+          "select_button_theme" : "hs-button",
+          "button_text" : "Button Text",
+          "button_link" : {
+            "url" : {
+              "content_id" : null,
+              "type" : "EXTERNAL",
+              "href" : ""
+            },
+            "open_in_new_tab" : false,
+            "no_follow" : false
+          }
+        } ]
+      }
+    } ],
+    "tab" : "CONTENT",
+    "expanded" : false,
+    "group_occurrence_meta" : null,
+    "type" : "group",
+    "default" : {
+      "include_search" : true,
+      "hide_at_desktop" : false,
+      "include_search_button" : true,
+      "content_types" : {
+        "website_pages" : true,
+        "landing_pages" : false,
+        "blog_posts" : true,
+        "knowledge_articles" : false
+      },
+      "include_additional_content" : false,
+      "content_group" : {
+        "content" : "<p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour believable.</p>",
+        "button_group" : [ {
+          "select_button_type" : "std",
+          "select_button_theme" : "hs-button",
+          "button_text" : "Button Text",
+          "button_link" : {
+            "url" : {
+              "content_id" : null,
+              "type" : "EXTERNAL",
+              "href" : ""
+            },
+            "open_in_new_tab" : false,
+            "no_follow" : false
+          }
+        } ]
+      }
+    }
+  }, {
+    "id" : "87879602-c272-d20a-4d16-6bb9469cd0c7",
+    "name" : "button_section",
+    "display_width" : null,
+    "label" : "Button",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : null,
+      "controlling_field_path" : "top_section.remove_section",
+      "controlling_value_regex" : "false",
+      "property" : null,
+      "operator" : "EQUAL",
+      "access" : null
+    },
+    "children" : [ {
+      "id" : "1eef7630-0395-f60b-0652-4b891c7d6b4f",
+      "name" : "include_button",
+      "display_width" : null,
+      "label" : "Include Button",
+      "required" : false,
+      "locked" : false,
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : false
+    }, {
+      "id" : "68fcbea1-3a42-4246-104a-e124f5753043",
+      "name" : "button_setting",
+      "display_width" : null,
+      "label" : "Buttons",
+      "required" : false,
+      "locked" : false,
+      "occurrence" : {
+        "min" : 1,
+        "max" : 2,
+        "sorting_label_field" : "6f0f4fa7-70ff-d748-8dba-8b37ff44a40f",
+        "default" : 1
+      },
+      "visibility" : {
+        "controlling_field" : "1eef7630-0395-f60b-0652-4b891c7d6b4f",
+        "controlling_field_path" : null,
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "children" : [ {
+        "id" : "04e8de11-687c-538a-b6f7-94b39e967ab1",
+        "name" : "button_type",
+        "display_width" : null,
+        "label" : "Button Type",
+        "required" : false,
+        "locked" : false,
+        "display" : "select",
+        "choices" : [ [ "std", "Standard" ], [ "cta", "Call To Action" ], [ "pop_up", "Popup " ] ],
+        "multiple" : false,
+        "reordering_enabled" : true,
+        "preset" : null,
+        "type" : "choice"
+      }, {
+        "id" : "761f9bb0-8812-b67f-2b5a-00fe90b5fe92",
+        "name" : "button_theme",
+        "display_width" : null,
+        "label" : "Button Theme",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : "04e8de11-687c-538a-b6f7-94b39e967ab1",
+          "controlling_field_path" : null,
+          "controlling_value_regex" : "std|pop_up",
+          "property" : null,
+          "operator" : "MATCHES_REGEX",
+          "access" : null
+        },
+        "display" : "select",
+        "choices" : [ [ "hs-button", "Primary" ], [ "hs-sec-btn", "Secondary" ] ],
+        "multiple" : false,
+        "reordering_enabled" : true,
+        "preset" : null,
+        "type" : "choice",
+        "default" : "hs-button"
+      }, {
+        "id" : "03d7ebef-ea52-77d7-9c50-9488a06876bd",
+        "name" : "text_field_1",
+        "display_width" : null,
+        "label" : "Button Text",
+        "required" : false,
+        "locked" : false,
+        "validation_regex" : "",
+        "visibility" : {
+          "controlling_field" : "04e8de11-687c-538a-b6f7-94b39e967ab1",
+          "controlling_field_path" : null,
+          "controlling_value_regex" : "std|bookmark|pop_up",
+          "property" : null,
+          "operator" : "MATCHES_REGEX",
+          "access" : null
+        },
+        "allow_new_line" : false,
+        "show_emoji_picker" : false,
+        "type" : "text"
+      }, {
+        "id" : "be885658-dff8-6b99-8894-e02488055528",
+        "name" : "link_field_2",
+        "display_width" : null,
+        "label" : "Link",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : "04e8de11-687c-538a-b6f7-94b39e967ab1",
+          "controlling_field_path" : null,
+          "controlling_value_regex" : "std",
+          "property" : null,
+          "operator" : "EQUAL",
+          "access" : null
+        },
+        "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG" ],
+        "show_advanced_rel_options" : false,
+        "type" : "link",
+        "default" : {
+          "url" : {
+            "content_id" : null,
+            "type" : "EXTERNAL",
+            "href" : ""
+          },
+          "open_in_new_tab" : false,
+          "no_follow" : false
+        }
+      }, {
+        "id" : "bb84c40b-6071-98a9-aaf9-9cf1b6b76a7c",
+        "name" : "cta_field",
+        "display_width" : null,
+        "label" : "CTA",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : "04e8de11-687c-538a-b6f7-94b39e967ab1",
+          "controlling_field_path" : null,
+          "controlling_value_regex" : "cta",
+          "property" : null,
+          "operator" : "EQUAL",
+          "access" : null
+        },
+        "type" : "cta"
+      }, {
+        "id" : "21944d34-5cd3-eb13-4786-19bcd61e914f",
+        "name" : "popup_type",
+        "display_width" : null,
+        "label" : "Popup Type",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : "04e8de11-687c-538a-b6f7-94b39e967ab1",
+          "controlling_field_path" : null,
+          "controlling_value_regex" : "pop_up",
+          "property" : null,
+          "operator" : "EQUAL",
+          "access" : null
+        },
+        "display" : "select",
+        "choices" : [ [ "pop_form", "Form" ], [ "content", "Content" ], [ "video", "Video" ] ],
+        "multiple" : false,
+        "reordering_enabled" : true,
+        "preset" : null,
+        "type" : "choice"
+      }, {
+        "id" : "6b27c695-f8d3-7a57-aa6d-d06da09ddb0e",
+        "name" : "content",
+        "display_width" : null,
+        "label" : "Content",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : "21944d34-5cd3-eb13-4786-19bcd61e914f",
+          "controlling_field_path" : null,
+          "controlling_value_regex" : "content",
+          "property" : null,
+          "operator" : "EQUAL",
+          "access" : null
+        },
+        "type" : "richtext"
+      }, {
+        "id" : "e2295f2b-a3ba-9665-7d77-a612a7e1e287",
+        "name" : "form_field_1",
+        "display_width" : null,
+        "label" : "Form",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : "21944d34-5cd3-eb13-4786-19bcd61e914f",
+          "controlling_field_path" : null,
+          "controlling_value_regex" : "pop_form",
+          "property" : null,
+          "operator" : "EQUAL",
+          "access" : null
+        },
+        "type" : "form",
+        "default" : {
+          "response_type" : "inline",
+          "message" : "Thanks for submitting the form."
+        }
+      }, {
+        "id" : "64e37f1c-1b54-9988-f7fb-b75353564257",
+        "name" : "video_type",
+        "display_width" : null,
+        "label" : "Video Type",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : "21944d34-5cd3-eb13-4786-19bcd61e914f",
+          "controlling_field_path" : null,
+          "controlling_value_regex" : "video",
+          "property" : null,
+          "operator" : "EQUAL",
+          "access" : null
+        },
+        "display" : "select",
+        "choices" : [ [ "file", "File" ], [ "external", "External" ] ],
+        "multiple" : false,
+        "reordering_enabled" : true,
+        "preset" : null,
+        "type" : "choice"
+      }, {
+        "picker" : "video",
+        "id" : "d91d2e14-8607-1c8c-12e2-73ab16ee61ed",
+        "name" : "video_src",
+        "display_width" : null,
+        "label" : "Video SRC",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : "64e37f1c-1b54-9988-f7fb-b75353564257",
+          "controlling_field_path" : null,
+          "controlling_value_regex" : "file",
+          "property" : null,
+          "operator" : "EQUAL",
+          "access" : null
+        },
+        "type" : "file"
+      }, {
+        "id" : "9a1ea051-b29c-cc89-64e3-e1dae1db63a9",
+        "name" : "external_video_url",
+        "display_width" : null,
+        "label" : "External Video URL",
+        "required" : false,
+        "locked" : false,
+        "validation_regex" : "",
+        "visibility" : {
+          "controlling_field" : "64e37f1c-1b54-9988-f7fb-b75353564257",
+          "controlling_field_path" : null,
+          "controlling_value_regex" : "external",
+          "property" : null,
+          "operator" : "EQUAL",
+          "access" : null
+        },
+        "allow_new_line" : false,
+        "show_emoji_picker" : false,
+        "type" : "text",
+        "default" : "https://player.vimeo.com/video/842733575"
+      }, {
+        "id" : "a8a89f51-1ed9-412d-f6e8-6994bd802924",
+        "name" : "hide_at_desktop",
+        "display_width" : null,
+        "label" : "Hide At Desktop",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : null,
+          "controlling_field_path" : "top_section_copy.site_search_input.content_group.button_group.select_button_type",
+          "controlling_value_regex" : "true",
+          "property" : null,
+          "operator" : "NOT_EMPTY",
+          "access" : null
+        },
+        "display" : "checkbox",
+        "type" : "boolean",
+        "default" : false
+      }, {
+        "id" : "920bb904-1d47-06f5-7bf7-08bb078fa79a",
+        "name" : "hide_at_mobile",
+        "display_width" : null,
+        "label" : "Hide At Mobile",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : null,
+          "controlling_field_path" : "top_section_copy.button_section.include_button",
+          "controlling_value_regex" : "true",
+          "property" : null,
+          "operator" : "EQUAL",
+          "access" : null
+        },
+        "display" : "checkbox",
+        "type" : "boolean",
+        "default" : false
+      } ],
+      "tab" : "CONTENT",
+      "expanded" : false,
+      "group_occurrence_meta" : null,
+      "type" : "group",
+      "default" : [ {
+        "button_theme" : "hs-button",
+        "link_field_2" : {
+          "url" : {
+            "content_id" : null,
+            "type" : "EXTERNAL",
+            "href" : ""
+          },
+          "open_in_new_tab" : false,
+          "no_follow" : false
+        },
+        "form_field_1" : {
+          "response_type" : "inline",
+          "message" : "Thanks for submitting the form."
+        },
+        "external_video_url" : "https://player.vimeo.com/video/842733575",
+        "hide_at_desktop" : false,
+        "hide_at_mobile" : false
+      } ]
+    } ],
+    "tab" : "CONTENT",
+    "expanded" : false,
+    "group_occurrence_meta" : null,
+    "type" : "group",
+    "default" : {
+      "include_button" : false,
+      "button_setting" : [ {
+        "button_theme" : "hs-button",
+        "link_field_2" : {
+          "url" : {
+            "content_id" : null,
+            "type" : "EXTERNAL",
+            "href" : ""
+          },
+          "open_in_new_tab" : false,
+          "no_follow" : false
+        },
+        "form_field_1" : {
+          "response_type" : "inline",
+          "message" : "Thanks for submitting the form."
+        },
+        "external_video_url" : "https://player.vimeo.com/video/842733575",
+        "hide_at_desktop" : false,
+        "hide_at_mobile" : false
+      } ]
+    }
+  }, {
+    "id" : "299785c6-7ac6-1409-9297-0eeaf29912e7",
+    "name" : "remove_section",
+    "display_width" : null,
+    "label" : "Remove Section",
+    "required" : false,
+    "locked" : false,
+    "display" : "checkbox",
+    "type" : "boolean",
+    "default" : false
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "default" : {
+    "social_icons" : {
+      "include_social_share" : true,
+      "social_item" : [ {
+        "select_icon_type" : "icon",
+        "image" : {
+          "size_type" : "auto",
+          "src" : "",
+          "alt" : null,
+          "loading" : "lazy"
+        },
+        "icon_field_2" : {
+          "name" : "Facebook F",
+          "unicode" : "f39e",
+          "type" : "REGULAR"
+        },
+        "link_field" : {
+          "url" : {
+            "content_id" : null,
+            "type" : "EXTERNAL",
+            "href" : ""
+          },
+          "open_in_new_tab" : false,
+          "no_follow" : false
+        }
+      } ],
+      "hide_at_desktop" : false,
+      "hide_at_mobile" : false
+    },
+    "address_section" : {
+      "icon_field_1" : {
+        "name" : "Address Book",
+        "unicode" : "f2b9",
+        "type" : "SOLID"
+      },
+      "text_field" : "4140 Parker Ave, St. Louis, MO 63116",
+      "hide_at_desktop" : false,
+      "hide_at_mobile" : false
+    },
+    "contact_section" : {
+      "icon_field" : {
+        "name" : "Alternate Phone",
+        "unicode" : "f879",
+        "type" : "SOLID"
+      },
+      "text_field" : "(207) 555-0119",
+      "hide_at_desktop" : false,
+      "hide_at_mobile" : false
+    },
+    "language" : {
+      "include_language_swicher" : true,
+      "hide_at_desktop" : false,
+      "Display_mode" : "localized"
+    },
+    "site_search_input" : {
+      "include_search" : true,
+      "hide_at_desktop" : false,
+      "include_search_button" : true,
+      "content_types" : {
+        "website_pages" : true,
+        "landing_pages" : false,
+        "blog_posts" : true,
+        "knowledge_articles" : false
+      },
+      "include_additional_content" : false,
+      "content_group" : {
+        "content" : "<p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour believable.</p>",
+        "button_group" : [ {
+          "select_button_type" : "std",
+          "select_button_theme" : "hs-button",
+          "button_text" : "Button Text",
+          "button_link" : {
+            "url" : {
+              "content_id" : null,
+              "type" : "EXTERNAL",
+              "href" : ""
+            },
+            "open_in_new_tab" : false,
+            "no_follow" : false
+          }
+        } ]
+      }
+    },
+    "button_section" : {
+      "include_button" : false,
+      "button_setting" : [ {
+        "button_theme" : "hs-button",
+        "link_field_2" : {
+          "url" : {
+            "content_id" : null,
+            "type" : "EXTERNAL",
+            "href" : ""
+          },
+          "open_in_new_tab" : false,
+          "no_follow" : false
+        },
+        "form_field_1" : {
+          "response_type" : "inline",
+          "message" : "Thanks for submitting the form."
+        },
+        "external_video_url" : "https://player.vimeo.com/video/842733575",
+        "hide_at_desktop" : false,
+        "hide_at_mobile" : false
+      } ]
+    },
+    "remove_section" : false
+  }
+}, {
+  "id" : "44aec628-f11a-d431-85e7-82141fb363b9",
+  "name" : "top_section_copy",
+  "display_width" : null,
+  "label" : "Main Section",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "c616abfb-bc56-176b-0ad3-5e9481c507c1",
+    "name" : "enable_sticky_effect",
+    "display_width" : null,
+    "label" : "Enable Sticky Effect",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : null,
+      "controlling_field_path" : "top_section_copy.remove_section",
+      "controlling_value_regex" : "false",
+      "property" : null,
+      "operator" : "EQUAL",
+      "access" : null
+    },
+    "display" : "toggle",
+    "type" : "boolean",
+    "default" : true
+  }, {
+    "id" : "27af5a51-5cc0-d807-7709-00694e42b203",
+    "name" : "logo_section",
+    "display_width" : null,
+    "label" : "Logo",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : null,
+      "controlling_field_path" : "top_section_copy.remove_section",
+      "controlling_value_regex" : "false",
+      "property" : null,
+      "operator" : "EQUAL",
+      "access" : null
+    },
+    "children" : [ {
+      "id" : "afcf7929-ea3d-c6d9-2b37-b1a12b1dc3ae",
+      "name" : "logo_field",
+      "display_width" : null,
+      "label" : "Logo",
+      "required" : false,
+      "locked" : false,
+      "show_loading" : false,
+      "type" : "logo",
+      "default" : {
+        "override_inherited_src" : true,
+        "suppress_company_name" : true,
+        "src" : "https://23276397.fs1.hubspotusercontent-na1.net/hubfs/23276397/site-Logo3.png",
+        "alt" : "Migrations Base",
+        "width" : 200,
+        "height" : 80
+      }
+    }, {
+      "id" : "36a0fe45-4ee4-536a-2f48-e381f30a2d43",
+      "name" : "change_sticky_header_logo",
+      "display_width" : null,
+      "label" : "Change Sticky Header Logo",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "top_section_copy.enable_sticky_effect",
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : false
+    }, {
+      "id" : "b2e79142-3b31-06ad-3ace-5e4cec60cd97",
+      "name" : "sticky_header_logo",
+      "display_width" : null,
+      "label" : "Sticky Header Logo",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "top_section_copy.logo_section.change_sticky_header_logo",
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "show_loading" : false,
+      "type" : "logo",
+      "default" : {
+        "override_inherited_src" : true,
+        "src" : null,
+        "alt" : null,
+        "suppress_company_name" : true
+      }
+    }, {
+      "id" : "f175297f-fc24-043d-9c85-2573315d91cd",
+      "name" : "tagline",
+      "display_width" : null,
+      "label" : "Tagline",
+      "required" : false,
+      "locked" : false,
+      "validation_regex" : "",
+      "allow_new_line" : false,
+      "show_emoji_picker" : false,
+      "type" : "text",
+      "default" : ""
+    }, {
+      "id" : "cacf60d9-00a8-d72d-540a-0245904d0a71",
+      "name" : "link_field_1",
+      "display_width" : null,
+      "label" : "Link",
+      "required" : false,
+      "locked" : false,
+      "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG" ],
+      "show_advanced_rel_options" : false,
+      "type" : "link",
+      "default" : {
+        "url" : {
+          "content_id" : null,
+          "type" : "EXTERNAL",
+          "href" : ""
+        },
+        "open_in_new_tab" : false,
+        "no_follow" : false
+      }
+    } ],
+    "tab" : "CONTENT",
+    "expanded" : false,
+    "group_occurrence_meta" : null,
+    "type" : "group",
+    "default" : {
+      "logo_field" : {
+        "override_inherited_src" : true,
+        "suppress_company_name" : true,
+        "src" : "https://23276397.fs1.hubspotusercontent-na1.net/hubfs/23276397/site-Logo3.png",
+        "alt" : "Migrations Base",
+        "width" : 200,
+        "height" : 80
+      },
+      "change_sticky_header_logo" : false,
+      "sticky_header_logo" : {
+        "override_inherited_src" : true,
+        "src" : null,
+        "alt" : null,
+        "suppress_company_name" : true
+      },
+      "tagline" : "",
+      "link_field_1" : {
+        "url" : {
+          "content_id" : null,
+          "type" : "EXTERNAL",
+          "href" : ""
+        },
+        "open_in_new_tab" : false,
+        "no_follow" : false
+      }
+    }
+  }, {
+    "id" : "54891826-5ef5-4e59-15da-6168ea97f43d",
+    "name" : "menu_section",
+    "display_width" : null,
+    "label" : "Menu",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : null,
+      "controlling_field_path" : "top_section_copy.remove_section",
+      "controlling_value_regex" : "false",
+      "property" : null,
+      "operator" : "EQUAL",
+      "access" : null
+    },
+    "children" : [ {
+      "id" : "82a18961-d891-b25d-7cb2-1af2b51969dd",
+      "name" : "include_menu",
+      "display_width" : null,
+      "label" : "Include Menu",
+      "required" : false,
+      "locked" : false,
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : true
+    }, {
+      "id" : "a524ffed-7d20-c53d-9a2b-844bd3dd2449",
+      "name" : "include_mobile_trigger",
+      "display_width" : null,
+      "label" : "Include Mobile Trigger",
+      "help_text" : "Move other content inside hamburger in mobile view.",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "top_section_copy.menu_section.include_menu",
+        "controlling_value_regex" : "false",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : false
+    }, {
+      "id" : "b2677382-6f14-70f0-bcac-50cb549ac790",
+      "name" : "primary_menu",
+      "display_width" : null,
+      "label" : "Primary Menu",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : "82a18961-d891-b25d-7cb2-1af2b51969dd",
+        "controlling_field_path" : null,
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "type" : "menu",
+      "default" : ""
+    }, {
+      "id" : "ebf32b37-d538-cc5f-545f-54213522c69a",
+      "name" : "change_mobile_menu",
+      "display_width" : null,
+      "label" : "Change Mobile Menu",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "top_section_copy.menu_section.include_menu",
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : false
+    }, {
+      "id" : "1bc4e6a9-5a49-ddb7-8528-4508240a738c",
+      "name" : "mobile_menu",
+      "display_width" : null,
+      "label" : "Mobile Menu",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "top_section_copy.menu_section.change_mobile_menu",
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "type" : "menu"
+    }, {
+      "id" : "c1290f42-9eca-973e-76f9-0482a08cc6a8",
+      "name" : "max_levels",
+      "display_width" : null,
+      "label" : "Max levels",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : "82a18961-d891-b25d-7cb2-1af2b51969dd",
+        "controlling_field_path" : null,
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "display" : "text",
+      "min" : 1,
+      "max" : 10,
+      "step" : 1,
+      "type" : "number",
+      "default" : 5
+    }, {
+      "id" : "9990a6fc-a741-2973-088f-b3311baaf7df",
+      "name" : "include_megamenu",
+      "display_width" : null,
+      "label" : "Enable Megamenu",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : "82a18961-d891-b25d-7cb2-1af2b51969dd",
+        "controlling_field_path" : null,
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : false
+    }, {
+      "id" : "f565106d-8376-424a-2a58-235d2d08ebd4",
+      "name" : "select_alignment",
+      "display_width" : null,
+      "label" : "Select Alignment",
+      "required" : true,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "top_section_copy.menu_section.include_menu",
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "display" : "select",
+      "choices" : [ [ "left", "Left" ], [ "center", "Center" ], [ "right", "Right" ] ],
+      "multiple" : false,
+      "reordering_enabled" : true,
+      "preset" : null,
+      "type" : "choice",
+      "default" : "center"
+    }, {
+      "id" : "4dd45d05-3d0c-2f8c-d5ea-5cbaad6217d1",
+      "name" : "select_mobile_menu_effect",
+      "display_width" : null,
+      "label" : "Select Mobile Menu Effect",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "top_section_copy.menu_section.include_menu",
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "display" : "select",
+      "choices" : [ [ "toggle_all_menu", "Toggle All Items" ], [ "toggle_current_menu", "Toggle Active Item Only" ] ],
+      "multiple" : false,
+      "reordering_enabled" : true,
+      "preset" : null,
+      "type" : "choice",
+      "default" : "toggle_current_menu"
+    } ],
+    "tab" : "CONTENT",
+    "expanded" : false,
+    "group_occurrence_meta" : null,
+    "type" : "group",
+    "default" : {
+      "include_menu" : true,
+      "include_mobile_trigger" : false,
+      "primary_menu" : "",
+      "change_mobile_menu" : false,
+      "max_levels" : 5,
+      "include_megamenu" : false,
+      "select_alignment" : "center",
+      "select_mobile_menu_effect" : "toggle_current_menu"
+    }
+  }, {
+    "id" : "b032da01-ecbd-7bf5-ec6a-5230d9459140",
+    "name" : "button_section",
+    "display_width" : null,
+    "label" : "Button",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : null,
+      "controlling_field_path" : "top_section_copy.remove_section",
+      "controlling_value_regex" : "false",
+      "property" : null,
+      "operator" : "EQUAL",
+      "access" : null
+    },
+    "children" : [ {
+      "id" : "4560243b-4e4e-9bff-d6a1-ddd2be68f30e",
+      "name" : "include_button",
+      "display_width" : null,
+      "label" : "Include Button",
+      "required" : false,
+      "locked" : false,
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : true
+    }, {
+      "id" : "78b724de-7dd0-4f0e-6f8a-44ec58f7394f",
+      "name" : "button_setting",
+      "display_width" : null,
+      "label" : "Buttons",
+      "required" : false,
+      "locked" : false,
+      "occurrence" : {
+        "min" : 1,
+        "max" : 2,
+        "sorting_label_field" : "6f0f4fa7-70ff-d748-8dba-8b37ff44a40f",
+        "default" : 1
+      },
+      "visibility" : {
+        "controlling_field" : "4560243b-4e4e-9bff-d6a1-ddd2be68f30e",
+        "controlling_field_path" : null,
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "children" : [ {
+        "id" : "09efb7f7-aef5-59b6-2a55-5e01ebb232bc",
+        "name" : "button_type",
+        "display_width" : null,
+        "label" : "Button Type",
+        "required" : false,
+        "locked" : false,
+        "display" : "select",
+        "choices" : [ [ "std", "Standard" ], [ "cta", "Call To Action" ], [ "pop_up", "Popup " ] ],
+        "multiple" : false,
+        "reordering_enabled" : true,
+        "preset" : null,
+        "type" : "choice"
+      }, {
+        "id" : "1446a148-1fb8-e78a-613b-5dd569f624ba",
+        "name" : "button_theme",
+        "display_width" : null,
+        "label" : "Button Theme",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : "09efb7f7-aef5-59b6-2a55-5e01ebb232bc",
+          "controlling_field_path" : null,
+          "controlling_value_regex" : "std|pop_up",
+          "property" : null,
+          "operator" : "MATCHES_REGEX",
+          "access" : null
+        },
+        "display" : "select",
+        "choices" : [ [ "hs-button", "Primary" ], [ "hs-sec-btn", "Secondary" ] ],
+        "multiple" : false,
+        "reordering_enabled" : true,
+        "preset" : null,
+        "type" : "choice",
+        "default" : "hs-button"
+      }, {
+        "id" : "6f0f4fa7-70ff-d748-8dba-8b37ff44a40f",
+        "name" : "text_field_1",
+        "display_width" : null,
+        "label" : "Button Text",
+        "required" : false,
+        "locked" : false,
+        "validation_regex" : "",
+        "visibility" : {
+          "controlling_field" : "09efb7f7-aef5-59b6-2a55-5e01ebb232bc",
+          "controlling_field_path" : null,
+          "controlling_value_regex" : "std|bookmark|pop_up",
+          "property" : null,
+          "operator" : "MATCHES_REGEX",
+          "access" : null
+        },
+        "allow_new_line" : false,
+        "show_emoji_picker" : false,
+        "type" : "text"
+      }, {
+        "id" : "7806070e-b323-2d0d-2bcd-0a630d448c5f",
+        "name" : "link_field_2",
+        "display_width" : null,
+        "label" : "Link",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : "09efb7f7-aef5-59b6-2a55-5e01ebb232bc",
+          "controlling_field_path" : null,
+          "controlling_value_regex" : "std",
+          "property" : null,
+          "operator" : "EQUAL",
+          "access" : null
+        },
+        "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG" ],
+        "show_advanced_rel_options" : false,
+        "type" : "link",
+        "default" : {
+          "url" : {
+            "content_id" : null,
+            "type" : "EXTERNAL",
+            "href" : ""
+          },
+          "open_in_new_tab" : false,
+          "no_follow" : false
+        }
+      }, {
+        "id" : "7d623c69-59b8-1dd9-538e-2f2c8ed91f64",
+        "name" : "cta_field",
+        "display_width" : null,
+        "label" : "CTA",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : "09efb7f7-aef5-59b6-2a55-5e01ebb232bc",
+          "controlling_field_path" : null,
+          "controlling_value_regex" : "cta",
+          "property" : null,
+          "operator" : "EQUAL",
+          "access" : null
+        },
+        "type" : "cta"
+      }, {
+        "id" : "88bc5ef8-3156-a154-5a7b-4b0a3eed0921",
+        "name" : "popup_type",
+        "display_width" : null,
+        "label" : "Popup Type",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : "09efb7f7-aef5-59b6-2a55-5e01ebb232bc",
+          "controlling_field_path" : null,
+          "controlling_value_regex" : "pop_up",
+          "property" : null,
+          "operator" : "EQUAL",
+          "access" : null
+        },
+        "display" : "select",
+        "choices" : [ [ "pop_form", "Form" ], [ "content", "Content" ], [ "video", "Video" ] ],
+        "multiple" : false,
+        "reordering_enabled" : true,
+        "preset" : null,
+        "type" : "choice"
+      }, {
+        "id" : "a1eefff8-8670-7ce5-a7e9-04085882c479",
+        "name" : "content",
+        "display_width" : null,
+        "label" : "Content",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : "88bc5ef8-3156-a154-5a7b-4b0a3eed0921",
+          "controlling_field_path" : null,
+          "controlling_value_regex" : "content",
+          "property" : null,
+          "operator" : "EQUAL",
+          "access" : null
+        },
+        "type" : "richtext"
+      }, {
+        "id" : "b3277481-d49d-8c7a-61c6-a27ab3ff3150",
+        "name" : "form_field_1",
+        "display_width" : null,
+        "label" : "Form",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : "88bc5ef8-3156-a154-5a7b-4b0a3eed0921",
+          "controlling_field_path" : null,
+          "controlling_value_regex" : "pop_form",
+          "property" : null,
+          "operator" : "EQUAL",
+          "access" : null
+        },
+        "type" : "form",
+        "default" : {
+          "response_type" : "inline",
+          "message" : "Thanks for submitting the form."
+        }
+      }, {
+        "id" : "8774ddda-b102-3033-6e73-516b11ae20bb",
+        "name" : "video_type",
+        "display_width" : null,
+        "label" : "Video Type",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : "88bc5ef8-3156-a154-5a7b-4b0a3eed0921",
+          "controlling_field_path" : null,
+          "controlling_value_regex" : "video",
+          "property" : null,
+          "operator" : "EQUAL",
+          "access" : null
+        },
+        "display" : "select",
+        "choices" : [ [ "file", "File" ], [ "external", "External" ] ],
+        "multiple" : false,
+        "reordering_enabled" : true,
+        "preset" : null,
+        "type" : "choice"
+      }, {
+        "picker" : "video",
+        "id" : "2cbee123-5c7c-3d25-5457-6a77288611c0",
+        "name" : "video_src",
+        "display_width" : null,
+        "label" : "Video SRC",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : "8774ddda-b102-3033-6e73-516b11ae20bb",
+          "controlling_field_path" : null,
+          "controlling_value_regex" : "file",
+          "property" : null,
+          "operator" : "EQUAL",
+          "access" : null
+        },
+        "type" : "file"
+      }, {
+        "id" : "e968d632-e691-f8dd-6d0c-52df7aac4af2",
+        "name" : "external_video_url",
+        "display_width" : null,
+        "label" : "External Video URL",
+        "required" : false,
+        "locked" : false,
+        "validation_regex" : "",
+        "visibility" : {
+          "controlling_field" : "8774ddda-b102-3033-6e73-516b11ae20bb",
+          "controlling_field_path" : null,
+          "controlling_value_regex" : "external",
+          "property" : null,
+          "operator" : "EQUAL",
+          "access" : null
+        },
+        "allow_new_line" : false,
+        "show_emoji_picker" : false,
+        "type" : "text",
+        "default" : "https://player.vimeo.com/video/842733575"
+      }, {
+        "id" : "1f8c0c38-e826-1f69-ee26-422124f63c03",
+        "name" : "hide_at_desktop",
+        "display_width" : null,
+        "label" : "Hide At Desktop",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : null,
+          "controlling_field_path" : "top_section_copy.site_search_input.content_group.button_group.select_button_type",
+          "controlling_value_regex" : "true",
+          "property" : null,
+          "operator" : "NOT_EMPTY",
+          "access" : null
+        },
+        "display" : "checkbox",
+        "type" : "boolean",
+        "default" : false
+      }, {
+        "id" : "ebfa3f8d-cca0-795c-07f9-94317331390f",
+        "name" : "hide_at_mobile",
+        "display_width" : null,
+        "label" : "Hide At Mobile",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : null,
+          "controlling_field_path" : "top_section_copy.button_section.include_button",
+          "controlling_value_regex" : "true",
+          "property" : null,
+          "operator" : "EQUAL",
+          "access" : null
+        },
+        "display" : "checkbox",
+        "type" : "boolean",
+        "default" : false
+      } ],
+      "tab" : "CONTENT",
+      "expanded" : false,
+      "group_occurrence_meta" : null,
+      "type" : "group",
+      "default" : [ {
+        "button_theme" : "hs-button",
+        "link_field_2" : {
+          "url" : {
+            "content_id" : null,
+            "type" : "EXTERNAL",
+            "href" : ""
+          },
+          "open_in_new_tab" : false,
+          "no_follow" : false
+        },
+        "form_field_1" : {
+          "response_type" : "inline",
+          "message" : "Thanks for submitting the form."
+        },
+        "external_video_url" : "https://player.vimeo.com/video/842733575",
+        "hide_at_desktop" : false,
+        "hide_at_mobile" : false
+      } ]
+    } ],
+    "tab" : "CONTENT",
+    "expanded" : false,
+    "group_occurrence_meta" : null,
+    "type" : "group",
+    "default" : {
+      "include_button" : true,
+      "button_setting" : [ {
+        "button_theme" : "hs-button",
+        "link_field_2" : {
+          "url" : {
+            "content_id" : null,
+            "type" : "EXTERNAL",
+            "href" : ""
+          },
+          "open_in_new_tab" : false,
+          "no_follow" : false
+        },
+        "form_field_1" : {
+          "response_type" : "inline",
+          "message" : "Thanks for submitting the form."
+        },
+        "external_video_url" : "https://player.vimeo.com/video/842733575",
+        "hide_at_desktop" : false,
+        "hide_at_mobile" : false
+      } ]
+    }
+  }, {
+    "id" : "ea34eb04-5a37-72ce-6d09-fe6e26be2e60",
+    "name" : "language",
+    "display_width" : null,
+    "label" : "Language Switcher",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : null,
+      "controlling_field_path" : "top_section_copy.remove_section",
+      "controlling_value_regex" : "false",
+      "property" : null,
+      "operator" : "EQUAL",
+      "access" : null
+    },
+    "children" : [ {
+      "id" : "66607e91-dedd-4e0f-5dea-f03844dd2782",
+      "name" : "include_language_swicher",
+      "display_width" : null,
+      "label" : "Include Language Switcher",
+      "required" : false,
+      "locked" : false,
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : true
+    }, {
+      "id" : "febc9cf2-0744-a57f-0895-edfc1885be8e",
+      "name" : "hide_at_desktop",
+      "display_width" : null,
+      "label" : "Hide At Desktop",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "top_section_copy.language.include_language_swicher",
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : false
+    }, {
+      "id" : "ff4e8bc3-3e1e-d145-59af-2991079e0172",
+      "name" : "hide_at_mobile",
+      "display_width" : null,
+      "label" : "Hide At Mobile",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "top_section_copy.language.include_language_swicher",
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : false
+    }, {
+      "id" : "0f12a492-50ce-bf5f-2e91-fa45927ac428",
+      "name" : "Display_mode",
+      "display_width" : null,
+      "label" : "Display Mode",
+      "help_text" : "The language of the text in the language switcher. PageLang means the names of languages will display in the language of the page the switcher is on. Localized means the name of each language will display in that language. Hybrid is a combination of the two.",
+      "required" : true,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : "66607e91-dedd-4e0f-5dea-f03844dd2782",
+        "controlling_field_path" : null,
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "display" : "select",
+      "choices" : [ [ "localized", "Localized" ], [ "PageLang", "PageLang" ], [ "Hybrid", "Hybrid" ] ],
+      "multiple" : false,
+      "reordering_enabled" : true,
+      "preset" : null,
+      "type" : "choice",
+      "default" : "localized"
+    } ],
+    "tab" : "CONTENT",
+    "expanded" : false,
+    "group_occurrence_meta" : null,
+    "type" : "group",
+    "default" : {
+      "include_language_swicher" : true,
+      "hide_at_desktop" : false,
+      "hide_at_mobile" : false,
+      "Display_mode" : "localized"
+    }
+  }, {
+    "id" : "5a8e562a-a535-5db3-3162-b4e9b3ea93e6",
+    "name" : "site_search_input",
+    "display_width" : null,
+    "label" : "Search",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : null,
+      "controlling_field_path" : "top_section_copy.remove_section",
+      "controlling_value_regex" : "false",
+      "property" : null,
+      "operator" : "EQUAL",
+      "access" : null
+    },
+    "children" : [ {
+      "id" : "1ebe7aa9-9398-6cc5-fc33-703aa8921c63",
+      "name" : "include_search",
+      "display_width" : null,
+      "label" : "Include search",
+      "required" : false,
+      "locked" : false,
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : true
+    }, {
+      "id" : "5516aa4c-c92b-24b1-49f0-f526684ced8b",
+      "name" : "hide_at_desktop",
+      "display_width" : null,
+      "label" : "Hide At Desktop",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "top_section_copy.site_search_input.include_search",
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : false
+    }, {
+      "id" : "b3026f3e-86bb-f5f0-6f5d-c3260a463745",
+      "name" : "hide_at_mobile",
+      "display_width" : null,
+      "label" : "Hide At Mobile",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "top_section_copy.site_search_input.include_search",
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : false
+    }, {
+      "id" : "52cba5ff-f137-c9da-deb5-20f7bf10102f",
+      "name" : "field_label",
+      "display_width" : null,
+      "label" : "Label text",
+      "required" : false,
+      "locked" : false,
+      "validation_regex" : "",
+      "visibility" : {
+        "controlling_field" : "1ebe7aa9-9398-6cc5-fc33-703aa8921c63",
+        "controlling_field_path" : null,
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "allow_new_line" : false,
+      "show_emoji_picker" : false,
+      "type" : "text"
+    }, {
+      "id" : "e8d3c0f3-e656-6401-bc54-5c5f286fd806",
+      "name" : "placeholder_text",
+      "display_width" : null,
+      "label" : "Placeholder Text",
+      "required" : false,
+      "locked" : false,
+      "validation_regex" : "",
+      "visibility" : {
+        "controlling_field" : "1ebe7aa9-9398-6cc5-fc33-703aa8921c63",
+        "controlling_field_path" : null,
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "allow_new_line" : false,
+      "show_emoji_picker" : false,
+      "type" : "text"
+    }, {
+      "id" : "4504292c-b34b-b425-b4b4-adf67082d5ad",
+      "name" : "include_search_button",
+      "display_width" : null,
+      "label" : "Include Search Button",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : "1ebe7aa9-9398-6cc5-fc33-703aa8921c63",
+        "controlling_field_path" : null,
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : true
+    }, {
+      "id" : "9de38a8f-2d89-363a-b4a8-63a162f2380d",
+      "name" : "content_types",
+      "display_width" : null,
+      "label" : "Search results include",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : "1ebe7aa9-9398-6cc5-fc33-703aa8921c63",
+        "controlling_field_path" : null,
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "children" : [ {
+        "id" : "1d2695f7-e28e-1f0f-9d61-2e1e9a677804",
+        "name" : "website_pages",
+        "display_width" : null,
+        "label" : "Website pages",
+        "required" : false,
+        "locked" : false,
+        "display" : "checkbox",
+        "type" : "boolean",
+        "default" : true
+      }, {
+        "id" : "10abe4a1-dab6-c7ed-976c-f92b75a805b5",
+        "name" : "landing_pages",
+        "display_width" : null,
+        "label" : "Landing pages",
+        "required" : false,
+        "locked" : false,
+        "display" : "checkbox",
+        "type" : "boolean",
+        "default" : false
+      }, {
+        "id" : "384a4099-ffcd-b191-92ee-75ca3ccb8979",
+        "name" : "blog_posts",
+        "display_width" : null,
+        "label" : "Blog posts",
+        "required" : false,
+        "locked" : false,
+        "display" : "checkbox",
+        "type" : "boolean",
+        "default" : true
+      }, {
+        "id" : "95039373-92ff-96cf-6724-8f6ca969715e",
+        "name" : "knowledge_articles",
+        "display_width" : null,
+        "label" : "Knowledge articles",
+        "required" : false,
+        "locked" : false,
+        "display" : "checkbox",
+        "type" : "boolean",
+        "default" : false
+      } ],
+      "tab" : "CONTENT",
+      "expanded" : false,
+      "group_occurrence_meta" : null,
+      "type" : "group",
+      "default" : {
+        "website_pages" : true,
+        "landing_pages" : false,
+        "blog_posts" : true,
+        "knowledge_articles" : false
+      }
+    }, {
+      "id" : "668af102-21d8-3806-6b8f-6914f5264aef",
+      "name" : "include_additional_content",
+      "display_width" : null,
+      "label" : "Include Additional Content",
+      "required" : false,
+      "locked" : false,
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : false
+    }, {
+      "id" : "82ad785b-7ea3-6dba-a0fc-eee73efe907b",
+      "name" : "content_group",
+      "display_width" : null,
+      "label" : "Content Group",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : "668af102-21d8-3806-6b8f-6914f5264aef",
+        "controlling_field_path" : null,
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "children" : [ {
+        "id" : "25ac6b17-a229-9aae-cb51-41b0293ee93a",
+        "name" : "content",
+        "display_width" : null,
+        "label" : "Content",
+        "required" : false,
+        "locked" : false,
+        "type" : "richtext",
+        "default" : "<p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour believable.</p>"
+      }, {
+        "id" : "85c88c51-0e79-f262-d92b-4691ee85c97c",
+        "name" : "button_group",
+        "display_width" : null,
+        "label" : "Button Group",
+        "required" : false,
+        "locked" : false,
+        "occurrence" : {
+          "min" : null,
+          "max" : null,
+          "sorting_label_field" : "b364b5b8-dcd1-8f5e-3213-5bc1ca994259",
+          "default" : 1
+        },
+        "children" : [ {
+          "id" : "b364b5b8-dcd1-8f5e-3213-5bc1ca994259",
+          "name" : "select_button_type",
+          "display_width" : null,
+          "label" : "Select Button Type",
+          "required" : true,
+          "locked" : false,
+          "display" : "select",
+          "choices" : [ [ "std", "Standard" ], [ "cta", "Call To Action" ] ],
+          "multiple" : false,
+          "reordering_enabled" : true,
+          "preset" : null,
+          "type" : "choice",
+          "default" : "std"
+        }, {
+          "id" : "8fcc4d5b-819b-44b7-5397-1b8cdeb3073a",
+          "name" : "select_button_theme",
+          "display_width" : null,
+          "label" : "Select Button Theme",
+          "required" : true,
+          "locked" : false,
+          "visibility" : {
+            "controlling_field" : "b364b5b8-dcd1-8f5e-3213-5bc1ca994259",
+            "controlling_field_path" : null,
+            "controlling_value_regex" : "std",
+            "property" : null,
+            "operator" : "EQUAL",
+            "access" : null
+          },
+          "display" : "select",
+          "choices" : [ [ "hs-button", "Primary" ], [ "hs-sec-btn", "Secondary" ] ],
+          "multiple" : false,
+          "reordering_enabled" : true,
+          "preset" : null,
+          "type" : "choice",
+          "default" : "hs-button"
+        }, {
+          "id" : "2cee3d74-786d-53f3-3c1e-f8430b1a3b60",
+          "name" : "button_text",
+          "display_width" : null,
+          "label" : "Button Text",
+          "required" : false,
+          "locked" : false,
+          "validation_regex" : "",
+          "visibility" : {
+            "controlling_field" : "b364b5b8-dcd1-8f5e-3213-5bc1ca994259",
+            "controlling_field_path" : null,
+            "controlling_value_regex" : "std",
+            "property" : null,
+            "operator" : "EQUAL",
+            "access" : null
+          },
+          "allow_new_line" : false,
+          "show_emoji_picker" : false,
+          "type" : "text",
+          "default" : "Button Text"
+        }, {
+          "id" : "99ca8f4f-80c3-bd91-80c2-c7f0187a55d0",
+          "name" : "button_link",
+          "display_width" : null,
+          "label" : "Button Link",
+          "required" : false,
+          "locked" : false,
+          "visibility" : {
+            "controlling_field" : "b364b5b8-dcd1-8f5e-3213-5bc1ca994259",
+            "controlling_field_path" : null,
+            "controlling_value_regex" : "std",
+            "property" : null,
+            "operator" : "EQUAL",
+            "access" : null
+          },
+          "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG" ],
+          "show_advanced_rel_options" : false,
+          "type" : "link",
+          "default" : {
+            "url" : {
+              "content_id" : null,
+              "type" : "EXTERNAL",
+              "href" : ""
+            },
+            "open_in_new_tab" : false,
+            "no_follow" : false
+          }
+        }, {
+          "id" : "199d34eb-274d-abc7-f62c-444e8303c797",
+          "name" : "cta_field",
+          "display_width" : null,
+          "label" : "CTA",
+          "required" : false,
+          "locked" : false,
+          "visibility" : {
+            "controlling_field" : "b364b5b8-dcd1-8f5e-3213-5bc1ca994259",
+            "controlling_field_path" : null,
+            "controlling_value_regex" : "cta",
+            "property" : null,
+            "operator" : "EQUAL",
+            "access" : null
+          },
+          "type" : "cta"
+        }, {
+          "id" : "97359117-34cf-a846-d766-eb1ba79ef19e",
+          "name" : "bookmark_id",
+          "display_width" : null,
+          "label" : "Bookmark Id",
+          "required" : false,
+          "locked" : false,
+          "validation_regex" : "",
+          "visibility" : {
+            "controlling_field" : "99ca8f4f-80c3-bd91-80c2-c7f0187a55d0",
+            "controlling_field_path" : null,
+            "controlling_value_regex" : "CONTENT",
+            "property" : null,
+            "operator" : "MATCHES_REGEX",
+            "access" : null
+          },
+          "allow_new_line" : false,
+          "show_emoji_picker" : false,
+          "type" : "text"
+        } ],
+        "tab" : "CONTENT",
+        "expanded" : false,
+        "group_occurrence_meta" : null,
+        "type" : "group",
+        "default" : [ {
+          "select_button_type" : "std",
+          "select_button_theme" : "hs-button",
+          "button_text" : "Button Text",
+          "button_link" : {
+            "url" : {
+              "content_id" : null,
+              "type" : "EXTERNAL",
+              "href" : ""
+            },
+            "open_in_new_tab" : false,
+            "no_follow" : false
+          }
+        } ]
+      } ],
+      "tab" : "CONTENT",
+      "expanded" : false,
+      "group_occurrence_meta" : null,
+      "type" : "group",
+      "default" : {
+        "content" : "<p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour believable.</p>",
+        "button_group" : [ {
+          "select_button_type" : "std",
+          "select_button_theme" : "hs-button",
+          "button_text" : "Button Text",
+          "button_link" : {
+            "url" : {
+              "content_id" : null,
+              "type" : "EXTERNAL",
+              "href" : ""
+            },
+            "open_in_new_tab" : false,
+            "no_follow" : false
+          }
+        } ]
+      }
+    } ],
+    "tab" : "CONTENT",
+    "expanded" : false,
+    "group_occurrence_meta" : null,
+    "type" : "group",
+    "default" : {
+      "include_search" : true,
+      "hide_at_desktop" : false,
+      "hide_at_mobile" : false,
+      "include_search_button" : true,
+      "content_types" : {
+        "website_pages" : true,
+        "landing_pages" : false,
+        "blog_posts" : true,
+        "knowledge_articles" : false
+      },
+      "include_additional_content" : false,
+      "content_group" : {
+        "content" : "<p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour believable.</p>",
+        "button_group" : [ {
+          "select_button_type" : "std",
+          "select_button_theme" : "hs-button",
+          "button_text" : "Button Text",
+          "button_link" : {
+            "url" : {
+              "content_id" : null,
+              "type" : "EXTERNAL",
+              "href" : ""
+            },
+            "open_in_new_tab" : false,
+            "no_follow" : false
+          }
+        } ]
+      }
+    }
+  }, {
+    "id" : "52ed0986-bc4d-c014-b37c-79441e846e98",
+    "name" : "social_icons",
+    "display_width" : null,
+    "label" : "Social Icons",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : null,
+      "controlling_field_path" : "top_section_copy.remove_section",
+      "controlling_value_regex" : "false",
+      "property" : null,
+      "operator" : "EQUAL",
+      "access" : null
+    },
+    "children" : [ {
+      "id" : "05fd993f-3a05-8556-32db-8a38728ef2bd",
+      "name" : "include_social_share",
+      "display_width" : null,
+      "label" : "Include Social share",
+      "required" : false,
+      "locked" : false,
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : true
+    }, {
+      "id" : "46f376c0-de5e-18bd-f005-faf279dfbc39",
+      "name" : "social_item",
+      "display_width" : null,
+      "label" : "Social Item",
+      "required" : false,
+      "locked" : false,
+      "occurrence" : {
+        "min" : null,
+        "max" : null,
+        "sorting_label_field" : "6952162a-1ba4-b7dd-0de9-87fdfd64e950",
+        "default" : 1
+      },
+      "visibility" : {
+        "controlling_field" : "05fd993f-3a05-8556-32db-8a38728ef2bd",
+        "controlling_field_path" : null,
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "children" : [ {
+        "id" : "a7fda0e3-3433-ba1e-386b-ed5395239268",
+        "name" : "select_icon_type",
+        "display_width" : null,
+        "label" : "Select Icon Type",
+        "required" : true,
+        "locked" : false,
+        "display" : "select",
+        "choices" : [ [ "image", "Image" ], [ "icon", "Icon" ] ],
+        "multiple" : false,
+        "reordering_enabled" : true,
+        "preset" : null,
+        "type" : "choice",
+        "default" : "icon"
+      }, {
+        "id" : "b2189845-8e8d-3ffb-fce1-df1d1e61aed0",
+        "name" : "image",
+        "display_width" : null,
+        "label" : "Image",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : null,
+          "controlling_field_path" : "top_section.social_icons.social_item.select_icon_type",
+          "controlling_value_regex" : "image",
+          "property" : null,
+          "operator" : "EQUAL",
+          "access" : null
+        },
+        "responsive" : true,
+        "resizable" : false,
+        "show_loading" : false,
+        "type" : "image",
+        "default" : {
+          "size_type" : "auto",
+          "src" : "",
+          "alt" : null,
+          "loading" : "lazy"
+        }
+      }, {
+        "id" : "80e6d917-615c-168f-dc55-9db8813936b8",
+        "name" : "icon_field_2",
+        "display_width" : null,
+        "label" : "Icon",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : null,
+          "controlling_field_path" : "top_section.social_icons.social_item.select_icon_type",
+          "controlling_value_regex" : "icon",
+          "property" : null,
+          "operator" : "EQUAL",
+          "access" : null
+        },
+        "icon_set" : "fontawesome-5.14.0",
+        "type" : "icon",
+        "default" : {
+          "name" : "Facebook F",
+          "unicode" : "f39e",
+          "type" : "REGULAR"
+        }
+      }, {
+        "id" : "b1a2d2b8-3f90-c3c3-cb75-c3d1d1bcaa75",
+        "name" : "link_field",
+        "display_width" : null,
+        "label" : "Link",
+        "required" : false,
+        "locked" : false,
+        "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG" ],
+        "show_advanced_rel_options" : false,
+        "type" : "link",
+        "default" : {
+          "url" : {
+            "content_id" : null,
+            "type" : "EXTERNAL",
+            "href" : ""
+          },
+          "open_in_new_tab" : false,
+          "no_follow" : false
+        }
+      } ],
+      "tab" : "CONTENT",
+      "expanded" : false,
+      "group_occurrence_meta" : null,
+      "type" : "group",
+      "default" : [ {
+        "select_icon_type" : "icon",
+        "image" : {
+          "size_type" : "auto",
+          "src" : "",
+          "alt" : null,
+          "loading" : "lazy"
+        },
+        "icon_field_2" : {
+          "name" : "Facebook F",
+          "unicode" : "f39e",
+          "type" : "REGULAR"
+        },
+        "link_field" : {
+          "url" : {
+            "content_id" : null,
+            "type" : "EXTERNAL",
+            "href" : ""
+          },
+          "open_in_new_tab" : false,
+          "no_follow" : false
+        }
+      } ]
+    }, {
+      "id" : "d6055aac-715b-260d-1f8d-218944dddc25",
+      "name" : "hide_at_desktop",
+      "display_width" : null,
+      "label" : "Hide At Desktop",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "top_section.social_icons.include_social_share",
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : false
+    }, {
+      "id" : "849936b4-b49c-de1a-2cf1-db6f46ba8437",
+      "name" : "hide_at_mobile",
+      "display_width" : null,
+      "label" : "Hide At Mobile",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_field_path" : "top_section.social_icons.include_social_share",
+        "controlling_value_regex" : "true",
+        "property" : null,
+        "operator" : "EQUAL",
+        "access" : null
+      },
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : false
+    } ],
+    "tab" : "CONTENT",
+    "expanded" : false,
+    "group_occurrence_meta" : null,
+    "type" : "group",
+    "default" : {
+      "include_social_share" : true,
+      "social_item" : [ {
+        "select_icon_type" : "icon",
+        "image" : {
+          "size_type" : "auto",
+          "src" : "",
+          "alt" : null,
+          "loading" : "lazy"
+        },
+        "icon_field_2" : {
+          "name" : "Facebook F",
+          "unicode" : "f39e",
+          "type" : "REGULAR"
+        },
+        "link_field" : {
+          "url" : {
+            "content_id" : null,
+            "type" : "EXTERNAL",
+            "href" : ""
+          },
+          "open_in_new_tab" : false,
+          "no_follow" : false
+        }
+      } ],
+      "hide_at_desktop" : false,
+      "hide_at_mobile" : false
+    }
+  }, {
+    "id" : "0006f509-5f0b-151f-d6cf-0b1fbeef3df5",
+    "name" : "remove_section",
+    "display_width" : null,
+    "label" : "Remove Section",
+    "required" : false,
+    "locked" : false,
+    "display" : "checkbox",
+    "type" : "boolean",
+    "default" : false
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "default" : {
+    "enable_sticky_effect" : true,
+    "logo_section" : {
+      "logo_field" : {
+        "override_inherited_src" : true,
+        "suppress_company_name" : true,
+        "src" : "https://23276397.fs1.hubspotusercontent-na1.net/hubfs/23276397/site-Logo3.png",
+        "alt" : "Migrations Base",
+        "width" : 200,
+        "height" : 80
+      },
+      "change_sticky_header_logo" : false,
+      "sticky_header_logo" : {
+        "override_inherited_src" : true,
+        "src" : null,
+        "alt" : null,
+        "suppress_company_name" : true
+      },
+      "tagline" : "",
+      "link_field_1" : {
+        "url" : {
+          "content_id" : null,
+          "type" : "EXTERNAL",
+          "href" : ""
+        },
+        "open_in_new_tab" : false,
+        "no_follow" : false
+      }
+    },
+    "menu_section" : {
+      "include_menu" : true,
+      "include_mobile_trigger" : false,
+      "primary_menu" : "",
+      "change_mobile_menu" : false,
+      "max_levels" : 5,
+      "include_megamenu" : false,
+      "select_alignment" : "center",
+      "select_mobile_menu_effect" : "toggle_current_menu"
+    },
+    "button_section" : {
+      "include_button" : true,
+      "button_setting" : [ {
+        "button_theme" : "hs-button",
+        "link_field_2" : {
+          "url" : {
+            "content_id" : null,
+            "type" : "EXTERNAL",
+            "href" : ""
+          },
+          "open_in_new_tab" : false,
+          "no_follow" : false
+        },
+        "form_field_1" : {
+          "response_type" : "inline",
+          "message" : "Thanks for submitting the form."
+        },
+        "external_video_url" : "https://player.vimeo.com/video/842733575",
+        "hide_at_desktop" : false,
+        "hide_at_mobile" : false
+      } ]
+    },
+    "language" : {
+      "include_language_swicher" : true,
+      "hide_at_desktop" : false,
+      "hide_at_mobile" : false,
+      "Display_mode" : "localized"
+    },
+    "site_search_input" : {
+      "include_search" : true,
+      "hide_at_desktop" : false,
+      "hide_at_mobile" : false,
+      "include_search_button" : true,
+      "content_types" : {
+        "website_pages" : true,
+        "landing_pages" : false,
+        "blog_posts" : true,
+        "knowledge_articles" : false
+      },
+      "include_additional_content" : false,
+      "content_group" : {
+        "content" : "<p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour believable.</p>",
+        "button_group" : [ {
+          "select_button_type" : "std",
+          "select_button_theme" : "hs-button",
+          "button_text" : "Button Text",
+          "button_link" : {
+            "url" : {
+              "content_id" : null,
+              "type" : "EXTERNAL",
+              "href" : ""
+            },
+            "open_in_new_tab" : false,
+            "no_follow" : false
+          }
+        } ]
+      }
+    },
+    "social_icons" : {
+      "include_social_share" : true,
+      "social_item" : [ {
+        "select_icon_type" : "icon",
+        "image" : {
+          "size_type" : "auto",
+          "src" : "",
+          "alt" : null,
+          "loading" : "lazy"
+        },
+        "icon_field_2" : {
+          "name" : "Facebook F",
+          "unicode" : "f39e",
+          "type" : "REGULAR"
+        },
+        "link_field" : {
+          "url" : {
+            "content_id" : null,
+            "type" : "EXTERNAL",
+            "href" : ""
+          },
+          "open_in_new_tab" : false,
+          "no_follow" : false
+        }
+      } ],
+      "hide_at_desktop" : false,
+      "hide_at_mobile" : false
+    },
+    "remove_section" : false
+  }
+}, {
+  "id" : "bd1d03f6-49ce-ee7c-6bab-777ea77f6224",
+  "name" : "advanced_customization",
+  "display_width" : null,
+  "label" : "Advanced Customization",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "6d2e416f-243a-4876-87a6-adeaa3ce7886",
+    "name" : "css_class_selector",
+    "display_width" : null,
+    "label" : "CSS Class Selector",
+    "required" : false,
+    "locked" : false,
+    "validation_regex" : "",
+    "allow_new_line" : false,
+    "show_emoji_picker" : false,
+    "type" : "text"
+  }, {
+    "id" : "38e84708-f926-d8dc-c544-21effb0d3744",
+    "name" : "css_id_selector",
+    "display_width" : null,
+    "label" : "CSS ID Selector",
+    "required" : false,
+    "locked" : false,
+    "validation_regex" : "",
+    "allow_new_line" : false,
+    "show_emoji_picker" : false,
+    "type" : "text"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "default" : { }
+} ]

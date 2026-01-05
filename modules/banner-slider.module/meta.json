@@ -1,0 +1,23 @@
+{
+  "global" : false,
+  "content_types" : [ "LANDING_PAGE", "SITE_PAGE", "BLOG_LISTING", "BLOG_POST" ],
+  "icon" : "fontawesome-5.14.0:Horizontal%20Sliders:SOLID",
+  "host_template_types" : [ "PAGE", "BLOG_LISTING", "BLOG_POST" ],
+  "module_id" : 169539348382,
+  "css_assets" : [ {
+    "autoload" : true,
+    "path" : "../../css/plugins/splide.css",
+    "name" : "splide.css"
+  } ],
+  "js_assets" : [ {
+    "autoload" : true,
+    "path" : "../../js/plugins/parallax.js",
+    "name" : "parallax.js"
+  }, {
+    "autoload" : true,
+    "path" : "../../js/plugins/splide.js",
+    "name" : "splide.js"
+  } ],
+  "label" : "Banner Slider",
+  "is_available_for_new_content" : true
+}

@@ -1,0 +1,198 @@
+{% import "../../macros/_macros.html" as macros %}  
+
+<div class="contact-details-wrap {{name}} dnd_padd {% if module.style.background.select_background_type == "bgcolor" %}{% if module.style.background.select_background_theme != "custom"%}{{module.style.background.select_background_theme}}{% endif %}{% endif %} {{ module.advanced_customization.css_class_selector }}" {% if module.advanced_customization.css_id_selector %}id="{{ module.advanced_customization.css_id_selector }}"{% endif %}>
+  {{ macros.sectionBackgroundStyle(name, module.style) }}
+  {{ macros.sectionSpacing(name, module.style) }}
+  {{ macros.customContainer(name, module.style) }}
+
+  <div class="contact-details-inner">
+    <div class="page-center {{ module.style.container.select_size }}">
+      {% if module.top_content %}
+      <div class="top_cnt" {% if module.module_settings.enable_animation %}data-aos="{{ module.module_settings.animation_type }}" data-aos-delay="200" {% endif %}>
+        {{ module.top_content }}
+      </div>
+      {% endif %}
+      <div class="flex_row">
+        {% for item in module.details %}
+        <div class="cnt-detail-item {{ item.select_icon_type }}_ic_ty ic{{loop.index}}" {% if module.module_settings.enable_animation %}data-aos="{{ module.module_settings.animation_type }}" data-aos-delay="200" {% endif %}>
+          <div class="cnt-detail-item-inn">
+            {% if item.select_icon_type == "image" or item.select_icon_type == "icon" or item.select_icon_type == "custom_icon" %}
+            <div class="icon-cnt ty_{{item.select_icon_type}}">
+              {% if item.select_icon_type == "image" %}
+              {% if item.image_field.src %}
+              <div class="img-wrap">
+                {% set loadingAttr = item.image_field.loading != 'disabled' ? 'loading="{{ item.image_field.loading }}"' : '' %}
+                <img src="{{ item.image_field.src }}" alt="{{ item.image_field.alt }}" {{ loadingAttr }}>
+              </div>
+              {% endif %}
+              {% endif %}
+
+              {% if item.select_icon_type == "icon" %}
+              {% if item.icon_field.name %}
+              <div class="icon-wrap {% if item.select_icon_color_theme != "custom" %}{{ item.select_icon_color_theme }}{% endif %}">
+                {% icon
+                name="{{ item.icon_field.name }}"
+                style="{{ item.icon_field.type }}"
+                unicode="{{ item.icon_field.unicode }}"
+                icon_set="{{ item.icon_field.icon_set }}"
+              %}
+              </div>
+              {% endif %}
+              {% endif %}
+
+              {% if item.select_icon_type == "custom_icon" %}
+              {% if item.custom_icon %}
+              <div class="icon-wrap {% if item.select_icon_color_theme != "custom" %}{{ item.select_icon_color_theme }}{% endif %}">
+                <i class="{{item.custom_icon}}"></i>
+              </div>
+              {% endif %}
+              {% endif %}
+
+
+            </div>
+            {% endif %}
+            {% if item.heading or item.content %}
+            <div class="cnt-detail-cnt">
+              {% if item.heading %}
+              <div class="cnt-detail-title">
+                <{{ item.heading_tag }}>
+                {{ item.heading }}
+                </{{ item.heading_tag }}>
+              </div>
+                {% endif %}
+                {% if item.content %}
+                <div class="detail-content">
+                  {{ item.content }}
+                </div>
+                {% endif %}  
+                </div>
+                {% endif %}
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+
+
+          {% if module.social_icons %}
+          <div class="cm_social_follows" {% if module.module_settings.enable_animation %}data-aos="{{ module.module_settings.animation_type }}" data-aos-delay="200" {% endif %}>
+            <ul class="flex_row">
+              {% for item in module.social_icons %}
+              {% set href = item.link.url.href %}
+              {% if item.link.url.type is equalto "EMAIL_ADDRESS" %}
+              {% set href = "mailto:" + href %}
+              {% endif %}
+              {% if (item.select_icon_type == "custom" and item.custom_icon ) or (item.select_icon_type == "icon" and item.icon.name) or (item.select_icon_type == "image" and item.image.src) %}
+              <li>
+                <a href="{{ href }}"  {% if item.link.open_in_new_tab %}target="_blank"{% endif %} {% if item.link.rel %}rel="{{ item.link.rel }}"{% endif %}>
+                  <div class="icon_cont ty_{{item.select_icon_type}} {{ module.style.social_share.select_theme }}">
+                    {% if item.select_icon_type == "icon" and item.icon.name%}
+                    <span class="icon_inline svg_icon">
+                      {% icon
+                        name="{{ item.icon.name }}"
+                        style="{{ item.icon.type }}"
+                        unicode="{{ item.icon.unicode }}"
+                        icon_set="{{ item.icon.icon_set }}"
+                      %}
+                    </span>
+                    {% endif %}
+                    {% if item.select_icon_type == "image" and item.image.src %}
+                    <span class="icon_inline img_icon">
+                      <img src="{{ item.image.src }}" alt="{{ item.image.alt }}" width="40">
+                    </span>
+                    {% endif %}
+
+                    {% if  item.select_icon_type == "custom" and item.custom_icon %}
+                    <i class="{{ item.custom_icon }}"> </i>
+                    {% endif %}
+                  </div>
+                </a>
+              </li>
+              {% endif %}
+              {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+
+          {% if module.button_group %}
+          <div class="bottom_btn" {% if module.module_settings.enable_animation %}  data-aos-delay="200" data-aos="{{ module.module_settings.animation_type }}"{% endif %}>
+            {{ macros.buttonWithPopupGroup(module.button_group, false,'bottom_sec') }}
+          </div>
+          {% endif %}
+
+        </div>
+      </div>
+      {% if module.button_group %}
+      {{ macros.buttonWithPopupGroup(module.button_group, true,'bottom_sec') }}
+      {% endif %}
+    </div>
+
+
+    {% require_css %}
+    <style>
+
+      {% for item in module.details %}
+      {% if item.select_icon_type == "icon" %}
+      {% if item.select_icon_color_theme == "custom" %}
+      .contact-details-wrap.{{name}} .ic{{loop.index}} .icon-cnt .icon-wrap svg{
+        fill: rgba({{ item.color_field.color|convert_rgb }},{{ item.color_field.opacity/100 }});
+      }
+      {% endif %}
+      {% endif %}
+
+      {% endfor %}
+
+
+
+      {% if module.style.social_share.select_theme == "custom"%}
+      .{{name}} .cm_social_follows .icon_cont{
+        border: 1px solid;
+        border-color:  {{macros.color(module.style.social_share.border_color)}};
+        background-color:  {{macros.color(module.style.social_share.background_color)}};
+        color:  {{macros.color(module.style.social_share.color)}};
+      }
+      .{{name}} .cm_social_follows .icon_cont  *:not(a[class]):not(input):not(.hs-input):not(option):not(.popup_modal *){
+        color:  {{macros.color(module.style.social_share.color)}};
+      }
+      .{{name}} .cm_social_follows .icon_cont:hover{
+        border-color:  {{macros.color(module.style.social_share.hover_border_color)}};
+        background-color:  {{macros.color(module.style.social_share.hover_background_color)}};
+        color:  {{macros.color(module.style.social_share.hover_color)}};
+      }
+      .{{name}} .cm_social_follows .icon_cont:hover   *:not(a[class]):not(input):not(.hs-input):not(option):not(.popup_modal *){
+        color:  {{macros.color(module.style.social_share.hover_color)}};
+      }
+      {% endif %}
+
+
+
+      /* custom icon */
+      {% for item in module.details %}
+      {% if item.select_icon_color_theme == "custom" %}
+      .{{name}} .ic{{loop.index}} .icon-wrap *:not(a[class]):not(input):not(.popup_modal *){
+        color: {{macros.color(item.color_field)}};
+        fill: {{macros.color(item.color_field)}};
+      }
+      {% endif %}
+      {% endfor%}
+
+      .{{name}} .icon-wrap.bg_primary_svg *:not(a[class]):not(input):not(.popup_modal *){
+        fill:{{macros.color(theme.global_colors.ac_primary_color)}};
+        color:{{macros.color(theme.global_colors.ac_primary_color)}};
+      }
+
+      .{{name}} .icon-wrap.bg_secondary_svg *:not(a[class]):not(input):not(.popup_modal *){
+        fill:{{macros.color(theme.global_colors.ac_secondary_color)}};
+        color:{{macros.color(theme.global_colors.ac_secondary_color)}};
+      }
+      /* custom icon */
+
+    </style>
+    {% end_require_css %}
+
+
+
+
+
+
+
+

@@ -1,0 +1,171 @@
+{% import "../../macros/_macros.html" as macros %}
+{% set slider_settings = module.module_settings.slider_options %}
+
+<div {% if module.advanced_customization.css_id_selector %}id="{{ module.advanced_customization.css_id_selector }}"{% endif %}
+     class="testimonials_sliderv2 dnd_padd {{name}} img_al_{{ module.module_settings.select_image_alignment }} styleChanges {% if module.style.background.select_background_type == "bgcolor" %}{% if module.style.background.select_background_theme != "custom"%}{{module.style.background.select_background_theme}}{% endif %}{% endif %} {{ module.advanced_customization.css_class_selector }}  per_view{{ slider_settings.slides_per_view }} {% if slider_settings.autoplay %}autoplay_true{% endif %} {% if slider_settings.dots %}dots_true{% endif %} {% if slider_settings.arrows %}arrows_trw{% endif %} {% if slider_settings.loop %}loop_true{% endif %}">
+  {{ macros.sectionBackgroundStyle(name, module.style) }}
+  {{ macros.sectionSpacing(name, module.style) }}
+  {{ macros.customContainer(name, module.style) }}
+
+  <div class="page-center {{ module.style.container.select_size }}">
+    {{ macros.topContent(module.top_content, module.module_settings) }}
+    <div class="bottom_row splide">
+      <div class="splide__track"> 
+        <div class="testmn_row splide__list flex_row" >
+          {% for item in module.testimonials_group %}
+          <div class="testmn_itemv2  splide__slide {% if not item.image.src %}noImage{% endif %} it{{loop.index}}">
+            <div class="testmn_inner_outer">
+              <div class="flex_row">
+                <div class="left_col col6 cm_trns {% if module.module_settings.enable_animation %}{{ module.module_settings.content_animation_type }}{% endif %}">
+                  <div class="left_inner">
+                    {% if item.auth_name %}
+                    <{{ module.style.card_styles.select_name_tag }} class="name">
+                      {{ item.auth_name }}
+                      </{{ module.style.card_styles.select_name_tag }}>
+                      {% endif %}
+                      {% if item.designation %}
+                      <p class="rolee">
+                    {{ item.designation }}
+                    </p> 
+                  {% endif %}
+
+                  {% if item.rating and item.add_rating == "true" %}
+                  <div class="rating">
+                    {% set count = item.rating%}
+                    <span class="star_fill {% if count == 1 or count == 2 or count == 3 or count == 4 or count == 5 %}fill{% endif %} "><svg xmlns="http://www.w3.org/2000/svg" width="20" height="19" viewBox="0 0 20 19" fill="none"><path d="M10 0L12.2451 6.90983H19.5106L13.6327 11.1803L15.8779 18.0902L10 13.8197L4.12215 18.0902L6.36729 11.1803L0.489435 6.90983H7.75486L10 0Z" fill="#F5CD3E" style="&#10;"/></svg></span>
+                    <span class="star_fill {% if count == 2 or count == 3 or count == 4 or count == 5 %}fill{% endif %}"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="19" viewBox="0 0 20 19" fill="none"><path d="M10 0L12.2451 6.90983H19.5106L13.6327 11.1803L15.8779 18.0902L10 13.8197L4.12215 18.0902L6.36729 11.1803L0.489435 6.90983H7.75486L10 0Z" fill="#F5CD3E" style="&#10;"/></svg></span>
+                    <span class="star_fill {% if count == 3 or count == 4 or count == 5 %}fill{% endif %} "><svg xmlns="http://www.w3.org/2000/svg" width="20" height="19" viewBox="0 0 20 19" fill="none"><path d="M10 0L12.2451 6.90983H19.5106L13.6327 11.1803L15.8779 18.0902L10 13.8197L4.12215 18.0902L6.36729 11.1803L0.489435 6.90983H7.75486L10 0Z" fill="#F5CD3E" style="&#10;"/></svg></span>
+                    <span class="star_fill {% if count == 4 or count == 5 %}fill{% endif %} "><svg xmlns="http://www.w3.org/2000/svg" width="20" height="19" viewBox="0 0 20 19" fill="none"><path d="M10 0L12.2451 6.90983H19.5106L13.6327 11.1803L15.8779 18.0902L10 13.8197L4.12215 18.0902L6.36729 11.1803L0.489435 6.90983H7.75486L10 0Z" fill="#F5CD3E" style="&#10;"/></svg></span>
+                    <span class="star_fill {% if count == 5 %}fill{% endif %} "><svg xmlns="http://www.w3.org/2000/svg" width="20" height="19" viewBox="0 0 20 19" fill="none"><path d="M10 0L12.2451 6.90983H19.5106L13.6327 11.1803L15.8779 18.0902L10 13.8197L4.12215 18.0902L6.36729 11.1803L0.489435 6.90983H7.75486L10 0Z" fill="#F5CD3E" style="&#10;"/></svg></span>
+                  </div>
+                  {% endif %}
+
+
+                  {% if item.include_social_icons %}
+                  {% if item.social_icons %}
+                  <div class="cm_social_follows">
+                    <ul class="flex_row">
+                      {% for item2 in item.social_icons %}
+                      {% set href = item2.link.url.href %}
+                      {% if item2.link.url.type is equalto "EMAIL_ADDRESS" %}
+                      {% set href = "mailto:" + href %}
+                      {% endif %}
+                      {% if (item2.select_icon_type == "custom" and item2.custom_icon ) or (item2.select_icon_type == "icon" and item2.icon.name) or (item2.select_icon_type == "image" and item2.image.src) %}
+                      <li>
+                        <a href="{{ href }}"  {% if item2.link.open_in_new_tab %}target="_blank"{% endif %} {% if item2.link.rel %}rel="{{ item2.link.rel }}"{% endif %}>
+                          <div class="icon_cont ty_{{item2.select_icon_type}} {{ module.style.card_styles.social_icons.select_theme }}">
+                            {% if item2.select_icon_type == "icon" and item2.icon.name%}
+                            <span class="icon_inline svg_icon">
+                              {% icon
+                        name="{{ item2.icon.name }}"
+                        style="{{ item2.icon.type }}"
+                        unicode="{{ item2.icon.unicode }}"
+                        icon_set="{{ item2.icon.icon_set }}"
+                      %}
+                            </span>
+                            {% endif %}
+                            {% if item2.select_icon_type == "image" and item2.image.src %}
+                            <span class="icon_inline img_icon">
+                              <img src="{{ item2.image.src }}" alt="{{ item2.image.alt }}" width="40">
+                            </span>
+                            {% endif %}
+
+                            {% if  item2.select_icon_type == "custom" and item2.custom_icon %}
+                            <i class="{{ item2.custom_icon }}"> </i>
+                            {% endif %}
+                          </div>
+                        </a>
+                      </li>
+                      {% endif %}
+                      {% endfor %}
+                    </ul>
+                  </div>
+                  {% endif %}
+                  {% endif %}
+
+
+                  {% if item.content %}
+                  <div class="text_box">
+                    {{ item.content }}
+                  </div>
+                  {% endif %}
+                </div>
+              </div>
+              {% if item.image.src %}
+              <div class="right_col col6 cm_trns {% if module.module_settings.enable_animation %}{{ module.module_settings.image_animation_type }}{% endif %}">
+                <div class="img_bg" style="background-image: url({{ item.image.src }})">
+                </div>
+              </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  {% if module.button_group %}
+  <div class="pdlr10 slider_btn_footer" {% if module.module_settings.enable_animation %}  data-aos-delay="200" data-aos="{{ module.module_settings.animation_type }}"{% endif %}>
+    {{ macros.buttonWithPopupGroup(module.button_group, false, 'bottom_sec') }}
+  </div>
+  {% endif %}
+
+</div>
+
+{{ macros.buttonWithPopupGroup(module.top_content.button_group, true, 'top_sec') }}
+{{ macros.buttonWithPopupGroup(module.button_group, true, 'bottom_sec') }}
+</div>
+
+{% require_css %}
+<style>
+  .{{name}} .rating .fill svg path {
+    fill:  {{ macros.color(module.style.card_styles.rating_color) }};
+  }
+
+  .{{name}} .rating svg path {
+    fill: transparent;
+    stroke:  {{ macros.color(module.style.card_styles.rating_color) }};
+  }
+
+  {% if module.style.card_styles.social_icons.select_theme == "custom"%}
+  .{{name}} .cm_social_follows .icon_cont{
+    border: 1px solid;
+    border-color:  {{macros.color(module.style.card_styles.social_icons.border_color)}};
+    background-color:  {{macros.color(module.style.card_styles.social_icons.background_color)}};
+    color:  {{macros.color(module.style.card_styles.social_icons.color)}};
+  }
+  .{{name}} .cm_social_follows .icon_cont  *:not(a[class]):not(input):not(.hs-input):not(option):not(.popup_modal *){
+    color:  {{macros.color(module.style.card_styles.social_icons.color)}};
+  }
+  .{{name}} .cm_social_follows .icon_cont:hover{
+    border-color:  {{macros.color(module.style.card_styles.social_icons.hover_border_color)}};
+    background-color:  {{macros.color(module.style.card_styles.social_icons.hover_background_color)}};
+    color:  {{macros.color(module.style.card_styles.social_icons.hover_color)}};
+  }
+  .{{name}} .cm_social_follows .icon_cont:hover   *:not(a[class]):not(input):not(.hs-input):not(option):not(.popup_modal *){
+    color:  {{macros.color(module.style.card_styles.social_icons.hover_color)}};
+  }
+  {% endif %}
+
+
+</style>
+{% end_require_css %}
+
+{{ macros.sliderFunction(name, module.module_settings, module.testimonials_group ) }}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

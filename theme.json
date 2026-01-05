@@ -1,0 +1,19 @@
+{
+  "label": "Migrations Base",
+  "version":"2.0",
+  "preview_path": "./templates/home-page.html",
+  "screenshot_path": "./images/template-previews/home-page.jpg",
+  "enable_domain_stylesheets": false,
+  "is_available_for_new_content" : true,
+  "license": "./license.txt",
+  "responsive_breakpoints": [
+    {
+      "name": "mobile",
+      "mediaQuery": "@media (max-width: 767px)",
+      "previewWidth": {
+        "value": 477
+      }
+    }
+  ]
+}
+

@@ -1,0 +1,23 @@
+.blog-post-bottom-pane .content_widget h2 {
+  margin-bottom: 10px;
+}
+
+.blog-post-bottom-pane .content_widget .btn_row {
+  width: 100%;
+}
+
+.blog-post-bottom-pane  .btn_item {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 15px;
+  row-gap: 15px;
+  justify-content: center;
+}
+
+.blog-post-bottom-pane h2.title {
+  margin-bottom: 9px;
+}
+
+.blog-post-bottom-pane a.popup_video span.icon {
+  display: none;
+}

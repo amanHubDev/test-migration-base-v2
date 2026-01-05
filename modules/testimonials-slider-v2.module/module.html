@@ -1,0 +1,323 @@
+{% import "../../macros/_macros.html" as macros %}
+
+
+
+{# slider function #}
+{% macro sliderFunction(name,settings, items) %}
+
+
+{% set itemLength = items|length %}
+
+{% set options = settings.slider_options %}
+
+{% if options.loop == false %}
+{% require_css %}
+<style>
+  .{{name}} .splide__arrow--next[aria-label="Go to first slide"],
+  .{{name}} .splide__arrow--prev[aria-label="Go to last slide"] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+</style>
+{% end_require_css %}
+{% endif %}
+
+{% if options.autoplay %}
+{% set autoplay = true %}
+{% else %}
+{% set autoplay = false %}
+{% endif %}
+
+{% set rewind = true %}
+{% set perView =  3  %}
+{% set perScroll =  options.slides_per_scroll  %}
+<!--  -->
+<!--  -->
+{% if options.select_slider_effect == "fade" %}
+<!--  -->
+{% set loop = "fade" %}
+<!--  -->
+{% else %}
+<!--  -->
+{% if options.loop %}
+{% set loop = "loop" %}
+
+{% set rewind = true %}
+{% else %}
+{% set loop = "slide" %}
+
+{% set rewind = false %}
+{% endif %}
+<!--  -->
+{% endif %}
+<!--  -->
+<!--  -->
+
+{% if options.autoplay %}
+{% if options.loop == false %}
+{% set rewind = false %}
+{% endif %}
+{% else %}
+{% set rewind = true %}
+{% endif %}
+
+<!--  -->
+<!--  -->
+{% if options.dots %}
+{% set dots = true %}
+{% else %}
+{% set dots = false %}
+{% endif %}
+
+{% if options.arrows %}
+{% set arrows = true %}
+{% else %}
+{% set arrows = false %}
+{% endif %}
+
+<!--  -->
+<!--  -->
+
+{% if options.select_slider_effect == "fade" %}
+
+{% set perView =  1  %}
+{% set perScroll =  1  %}
+
+{% else %}
+{% endif %}
+<!--  -->
+<!--  -->
+
+{% set gtename = name|replace("-","_")%}
+{% require_js %}
+<script>
+  document.addEventListener( 'DOMContentLoaded', function ( ) {
+    let splide{{gtename}} = new Splide('.{{name}} .splide', {
+                                       type   : {{ (itemLength <= perView) ? '"slide"' : '"{{loop}}"' }} ,
+                                       perPage: {{perView}} ,
+                                       perMove :  1,
+                                       rewind: {{ (itemLength <= perView) ? false : rewind }},
+                                       interval: {{ options.autoplay_speed * 1000 }},
+                                       speed : {{options.speed * 1000}},
+                                       arrows :  {{ (itemLength <= perView) ? false : arrows }},
+                                       pagination :  {{ (itemLength <= perView) ? false : dots }},
+                                       autoplay : {{autoplay}},
+                                       focus : 1,
+                                       updateOnMove: true,
+                                       drag:  {{ (itemLength <= perView) ? false : true }}, 
+                                       breakpoints: {
+                                       992: {
+
+                                       type : {{ (itemLength <= 3) ? '"slide"' : '"{{loop}}"' }},
+                                       rewind: {{ (itemLength <= 3) ? false : rewind }},
+                                       perPage: {{ itemLength >= perView ? perView <= 3 ? perView : 3 : 3 }},
+                                       perMove :  1,
+                                       arrows : {{ (itemLength <= (itemLength >= perView ? perView <= 3 ? perView : 3 : 3)) ? false : arrows }},
+                                       pagination :  {{ (itemLength <= (itemLength >= perView ? perView <= 3 ? perView : 3 : 3)) ? false : dots }},
+                                       drag:  {{ (itemLength <= (itemLength >= perView ? perView <= 3 ? perView : 3 : 3)) ? false : true }}, 
+                                       },
+                            801: {
+                            focus    : 'center',
+                            type : {{ (itemLength <= 1) ? '"slide"' : '"{{loop}}"' }},
+                            rewind: {{ (itemLength <= 1) ? false : rewind }},
+                            perPage: 1, 
+                            arrows : {{ (itemLength <= (itemLength >= perView ? perView <= 1 ? perView : 1 : 1)) ? false : arrows }},
+                            pagination :  {{ (itemLength <= (itemLength >= perView ? perView <= 1 ? perView : 1 : 1)) ? false : dots }},
+                            drag:  {{ (itemLength <= (itemLength >= perView ? perView <= 1 ? perView : 1 : 1)) ? false : true }}, 
+                            }
+
+  }
+  }).mount();
+  });
+</script>
+{% end_require_js %}
+{% endmacro %}
+
+
+
+{% set slider_settings = module.module_settings.slider_options %}
+
+<div {% if module.advanced_customization.css_id_selector %}id="{{ module.advanced_customization.css_id_selector }}"{% endif %}
+     class="testimonials_sliderv3 dnd_padd {{name}} styleChanges {% if module.module_settings.slider_options.dots %}dotsAdded{% endif %} {% if module.style.background.select_background_type == "bgcolor" %}{% if module.style.background.select_background_theme != "custom"%}{{module.style.background.select_background_theme}}{% endif %}{% endif %} {{ module.advanced_customization.css_class_selector }}  {% if slider_settings.autoplay %}autoplay_true{% endif %} {% if slider_settings.dots %}dots_true{% endif %} {% if slider_settings.arrows %}arrows_trw{% endif %} {% if slider_settings.loop %}loop_true{% endif %}">
+  {{ macros.sectionBackgroundStyle(name, module.style) }}
+  {{ macros.sectionSpacing(name, module.style) }}
+  {{ macros.customContainer(name, module.style) }}
+
+  <div class="page-center {{ module.style.container.select_size }}">
+    {{ macros.topContent(module.top_content, module.module_settings) }}
+    <div class="bottom_row splide">
+      <div class="splide__track"> 
+        <div class="testmn_row splide__list flex_row" >
+          {% for item in module.testimonials_group %}
+          <div class="testmn_item col4 pdlr10 it{{loop.index}} splide__slide">
+            <div class="testmn_inner_outer" {% if module.module_settings.enable_animation %}data-aos="{{ module.module_settings.animation_type }}" data-aos-delay="{{loop.index * 150 + 200}}" {% endif %}>
+              <div data-ref="hero[el]"  class="testmn_inner {{ module.style.card_styles.select_background_theme }} {{ module.style.card_styles.select_content_alignment }}" >
+                <div class="card_box custom">
+                  {% if item.image.src %}
+                  <div class="icon_box">
+                    <div class="icon_inner">
+                      <span class="icon_img icon_sp">
+                        <img src="{{ item.image.src }}" alt="{{ item.image.alt }}">
+                      </span>
+                    </div>
+                  </div>
+                  {% endif %}
+                  {% if item.auth_name or item.designation or item.rating and add_rating = true  %}
+                  <div class="card_content">
+                    {% if item.auth_name  %}
+                    <{{ module.style.card_styles.select_name_tag }} class="name">{{item.auth_name}}</{{ module.style.card_styles.select_name_tag }}>
+                      {% endif %}
+                      {% if item.designation  %} 
+                      <p class="designation">
+                    {{item.designation}}
+                    </p>
+                  {% endif %}
+                  {% if item.add_rating %}
+                  {% if item.rating and add_rating = true %}
+                  <div class="rating">
+                    {% set count = item.rating%}
+                    <span class="star_fill {% if count == 1 or count == 2 or count == 3 or count == 4 or count == 5 %}fill{% endif %} "><svg xmlns="http://www.w3.org/2000/svg" width="20" height="19" viewBox="0 0 20 19" fill="none"><path d="M10 0L12.2451 6.90983H19.5106L13.6327 11.1803L15.8779 18.0902L10 13.8197L4.12215 18.0902L6.36729 11.1803L0.489435 6.90983H7.75486L10 0Z" fill="#F5CD3E" style="&#10;"/></svg></span>
+                    <span class="star_fill {% if count == 2 or count == 3 or count == 4 or count == 5 %}fill{% endif %}"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="19" viewBox="0 0 20 19" fill="none"><path d="M10 0L12.2451 6.90983H19.5106L13.6327 11.1803L15.8779 18.0902L10 13.8197L4.12215 18.0902L6.36729 11.1803L0.489435 6.90983H7.75486L10 0Z" fill="#F5CD3E" style="&#10;"/></svg></span>
+                    <span class="star_fill {% if count == 3 or count == 4 or count == 5 %}fill{% endif %} "><svg xmlns="http://www.w3.org/2000/svg" width="20" height="19" viewBox="0 0 20 19" fill="none"><path d="M10 0L12.2451 6.90983H19.5106L13.6327 11.1803L15.8779 18.0902L10 13.8197L4.12215 18.0902L6.36729 11.1803L0.489435 6.90983H7.75486L10 0Z" fill="#F5CD3E" style="&#10;"/></svg></span>
+                    <span class="star_fill {% if count == 4 or count == 5 %}fill{% endif %} "><svg xmlns="http://www.w3.org/2000/svg" width="20" height="19" viewBox="0 0 20 19" fill="none"><path d="M10 0L12.2451 6.90983H19.5106L13.6327 11.1803L15.8779 18.0902L10 13.8197L4.12215 18.0902L6.36729 11.1803L0.489435 6.90983H7.75486L10 0Z" fill="#F5CD3E" style="&#10;"/></svg></span>
+                    <span class="star_fill {% if count == 5 %}fill{% endif %} "><svg xmlns="http://www.w3.org/2000/svg" width="20" height="19" viewBox="0 0 20 19" fill="none"><path d="M10 0L12.2451 6.90983H19.5106L13.6327 11.1803L15.8779 18.0902L10 13.8197L4.12215 18.0902L6.36729 11.1803L0.489435 6.90983H7.75486L10 0Z" fill="#F5CD3E" style="&#10;"/></svg></span>
+                  </div>
+                  {% endif %}
+                  {% endif %}
+                  
+                    {% if item.include_social_icons %}
+              {% if item.social_icons %}
+              <div class="cm_social_follows">
+                <ul class="flex_row">
+                  {% for item2 in item.social_icons %}
+                  {% set href = item2.link.url.href %}
+                  {% if item2.link.url.type is equalto "EMAIL_ADDRESS" %}
+                  {% set href = "mailto:" + href %}
+                  {% endif %}
+                  {% if (item2.select_icon_type == "custom" and item2.custom_icon ) or (item2.select_icon_type == "icon" and item2.icon.name) or (item2.select_icon_type == "image" and item2.image.src) %}
+                  <li>
+                    <a href="{{ href }}"  {% if item2.link.open_in_new_tab %}target="_blank"{% endif %} {% if item2.link.rel %}rel="{{ item2.link.rel }}"{% endif %}>
+                      <div class="icon_cont ty_{{item2.select_icon_type}} {{ module.style.card_styles.social_icons.select_theme }}">
+                        {% if item2.select_icon_type == "icon" and item2.icon.name%}
+                        <span class="icon_inline svg_icon">
+                          {% icon
+                        name="{{ item2.icon.name }}"
+                        style="{{ item2.icon.type }}"
+                        unicode="{{ item2.icon.unicode }}"
+                        icon_set="{{ item2.icon.icon_set }}"
+                      %}
+                        </span>
+                        {% endif %}
+                        {% if item2.select_icon_type == "image" and item2.image.src %}
+                        <span class="icon_inline img_icon">
+                          <img src="{{ item2.image.src }}" alt="{{ item2.image.alt }}" width="40">
+                        </span>
+                        {% endif %}
+
+                        {% if  item2.select_icon_type == "custom" and item2.custom_icon %}
+                        <i class="{{ item2.custom_icon }}"> </i>
+                        {% endif %}
+                      </div>
+                    </a>
+                  </li>
+                  {% endif %}
+                  {% endfor %}
+                </ul>
+              </div>
+              {% endif %}
+              {% endif %}
+                  
+                </div>
+                {% endif %}
+
+
+
+                {% if item.content  %}
+                <div class="card__text_wrap">
+                  {{ item.content }}
+                </div>
+                {% endif %}
+              </div>
+
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+  </div>
+
+  {% if module.button_group %}
+  <div class="pdlr10 slider_btn_footer" {% if module.module_settings.enable_animation %}data-aos="{{ module.module_settings.animation_type }}"  data-aos-offset="-500" {% endif %}>
+    {{ macros.buttonWithPopupGroup(module.button_group, false,'bottom_sec') }}
+  </div>
+  {% endif %}
+</div>
+
+
+{{ macros.buttonWithPopupGroup(module.top_content.button_group, true, 'top_sec') }}
+
+{% if module.button_group %}
+{{ macros.buttonWithPopupGroup(module.button_group, true,'bottom_sec') }}
+{% endif %}
+
+
+</div>
+
+
+{% require_css %}
+<style>
+
+  {% if module.style.content.select_color_theme  == "custom"%}
+  .{{name}} .top_sec  *:not(a[class]){
+    color: {{ macros.color(module.style.content.color) }}
+  }
+  {% endif %}
+
+  {% if module.style.card_styles.select_background_theme  == "custom"%}
+  .{{name}}.testimonials_sliderv3 .testmn_inner{
+    background-color: {{ macros.color(module.style.card_styles.background_color) }}
+  }
+  {% endif %}
+
+  {% if module.style.card_styles.select_font_color_theme  == "custom"%}
+  .{{name}}.testimonials_sliderv3 .bottom_row  .testmn_inner *:not(a[class]){
+    color: {{ macros.color(module.style.card_styles.color) }}
+  }
+  {% endif %}
+
+  .{{name}} .rating .fill svg path {
+    fill:  {{ macros.color(module.style.card_styles.rating_color) }};
+  }
+
+  .{{name}} .rating svg path {
+    fill: transparent;
+    stroke:  {{ macros.color(module.style.card_styles.rating_color) }};
+  }
+
+  {% if module.style.card_styles.social_icons.select_theme == "custom"%}
+  .{{name}} .cm_social_follows .icon_cont{
+    border: 1px solid;
+    border-color:  {{macros.color(module.style.card_styles.social_icons.border_color)}};
+    background-color:  {{macros.color(module.style.card_styles.social_icons.background_color)}};
+    color:  {{macros.color(module.style.card_styles.social_icons.color)}};
+  }
+  .{{name}} .cm_social_follows .icon_cont  *:not(a[class]):not(input):not(.hs-input):not(option):not(.popup_modal *){
+    color:  {{macros.color(module.style.card_styles.social_icons.color)}};
+  }
+  .{{name}} .cm_social_follows .icon_cont:hover{
+    border-color:  {{macros.color(module.style.card_styles.social_icons.hover_border_color)}};
+    background-color:  {{macros.color(module.style.card_styles.social_icons.hover_background_color)}};
+    color:  {{macros.color(module.style.card_styles.social_icons.hover_color)}};
+  }
+  .{{name}} .cm_social_follows .icon_cont:hover   *:not(a[class]):not(input):not(.hs-input):not(option):not(.popup_modal *){
+    color:  {{macros.color(module.style.card_styles.social_icons.hover_color)}};
+  }
+  {% endif %}
+</style>
+{% end_require_css %}
+
+{{ sliderFunction(name, module.module_settings, module.testimonials_group ) }}
+
+

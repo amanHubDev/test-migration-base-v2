@@ -1,0 +1,9 @@
+{
+  "global" : false,
+  "content_types" : [ "BLOG_LISTING" ],
+  "icon" : "fontawesome-5.14.0:Grip%20Vertical:SOLID",
+  "host_template_types" : [ "BLOG_LISTING" ],
+  "module_id" : 169637651771,
+  "label" : "Blog Listing V2",
+  "is_available_for_new_content" : true
+}

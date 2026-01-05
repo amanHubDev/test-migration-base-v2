@@ -1,0 +1,284 @@
+{% import "../../macros/_macros.html" as macros %}
+
+{% set gtename = name|replace("-","_")%}
+
+<div {% if module.advanced_customization.css_id_selector %} id="{{ module.advanced_customization.css_id_selector }}"{% endif %} 
+	  class="brn_{{name}} {% if module.module_settings.background_on_container %}blur_effect{% endif %} {{name}} bnr_wrp {{ module.slider_setting.select_navigator_type }}_dots {{ module.slider_setting.navigation_group.pagination_type }}pagination_type nav_al_{{ module.slider_setting.navigator_alignment }} {{ module.style.content.content_alignment }} {{ module.slider_setting.select_slider_effect }}_effect {{ module.module_settings.banner_height }}  {{ module.style.color.font_color_theme}} {{ module.slider_setting.navigator_alignment }} {{ module.slider_setting.select_navigator_type }} {{ module.advanced_customization.css_class_selector }}  {% if module.slider_setting.autoplay %}autoPlay_true{% endif %} {% if module.slider_setting.loop %}loopTrue{% endif %}">
+	<div class="splide">
+		<div class="splide__track"  >  
+			<ul class="splide__list">
+				{% for item in module.slides_group %}
+				<li class="splide__slide   {{ item.select_content_alignment }}  ty_{{ item.background_options.select_background_type }} vid_{{ item.background_options.select_video_type }} {% if item.background_options.enable_parallax %}parallax_enable{% endif %}">
+					<div {% if item.background_options.select_background_type == "gradient" %}style="background-image:linear-gradient({{ item.background_options.select_gradient_direction }}, {% for item2 in item.background_options.select_color %}{{ macros.color(item2) }}{% if not loop.last%},{% endif %}{% endfor %})" {% endif %} class="slide_slide_bg {{loop.index}}_gadient" {% if item.background_options.select_background_type == "image" or item.background_options.select_background_type == "video"  %} {% if macros.color(item.background_options.overlay_color)|length > 0 %} style="background-color:{{ macros.color(item.background_options.overlay_color) }};" {% endif %}{% endif %} >
+					</div>
+					{% if item.background_options.enable_parallax %}
+					{% if item.background_options.background_image.src %}
+					<div class="hs_parallax">
+						<div class="simpleParallax_wrap">
+							<img  class="thumbnail" src="{{item.background_options.background_image.src }}" alt="{{item.background_options.background_image.alt}}">
+						</div>
+					</div>
+					{% endif %} 
+					{% endif %}
+					<div class="slide_background {{name}}  {{ item.background_options.select_color_theme }} "   {% if item.background_options.select_color_theme=="custom" %}style="background-color:{{ macros.color(item.background_options.background_color) }}"{% endif %}>
+						{% if item.background_options.select_background_type =='image' %}<div class="bg_el banner_slider_bg_image" style="background-image:url({{item.background_options.background_image.src}}); background-position:{% if item.background_options.background_image_position == "custom"%} {{item.background_options.custom_background_image_position}} {% else %} {{item.background_options.background_image_position}} {% endif %}"></div>{% endif %}
+
+						{% if item.background_options.select_background_type=="video" %}
+						{% if item.background_options.select_video_type=="local" %}
+						<div class="bnr_vid">
+							<video loop muted autoplay >
+								<source src="{{ item.background_options.select_video }}" type="video/mp4">
+							</video>
+						</div> 
+						{% endif %}
+						{% if item.background_options.select_video_type=="external" %}
+						{% if item.background_options.video_url %}
+						{% if item.background_options.video_url is string_containing "youtube.com" %}
+						<div class="bnr_vid iframe_banner_vid">
+							<iframe src="{{ item.background_options.video_url|split('?')|first }}?autoplay=1&loop=1&mute=1&showinfo=0&controls=0&playlist={{ item.background_options.video_url|split('?')|first|split('/')|last }}" frameborder="0" allowFullScreen class="iframe_video"></iframe>
+						</div> 
+						{% else %}
+						<div class="bnr_vid iframe_banner_vid">
+							<iframe src="{{ item.background_options.video_url|split('?')|first }}?title=0&byline=0&portrait=0&transparent=0&loop=1&autoplay=1&muted=1&background=1" frameborder="0" allow="autoplay; fullscreen" allowFullScreen class="iframe_video"></iframe>
+						</div>
+						{% endif %}
+						{% endif %}
+						{% endif %}
+						{% endif %}
+						
+						<div class="page-center {{ module.style.container.select_size }}">
+							{% if module.module_settings.background_on_container %}
+                     <div class="inner_bg page-center">
+							{% if item.background_options.select_background_type =='image' %}<div class="bg_el banner_slider_bg_image" style="background-image:url({{item.background_options.background_image.src}}); background-position:{% if item.background_options.background_image_position == "custom"%} {{item.background_options.custom_background_image_position}} {% else %} {{item.background_options.background_image_position}} {% endif %}"></div>{% endif %}
+
+							{% if item.background_options.select_background_type=="video" %}
+							{% if item.background_options.select_video_type=="local" %}
+							<div class="bnr_vid">
+								<video loop muted autoplay >
+									<source src="{{ item.background_options.select_video }}" type="video/mp4">
+								</video>
+							</div> 
+							{% endif %}
+							{% if item.background_options.select_video_type=="external" %}
+							{% if item.background_options.video_url %}
+							{% if item.background_options.video_url is string_containing "youtube.com" %}
+							<div class="bnr_vid iframe_banner_vid">
+								<iframe src="{{ item.background_options.video_url|split('?')|first }}?autoplay=1&loop=1&mute=1&showinfo=0&controls=0&playlist={{ item.background_options.video_url|split('?')|first|split('/')|last }}" frameborder="0" allowFullScreen class="iframe_video"></iframe>
+							</div> 
+							{% else %}
+							<div class="bnr_vid iframe_banner_vid">
+								<iframe src="{{ item.background_options.video_url|split('?')|first }}?title=0&byline=0&portrait=0&transparent=0&loop=1&autoplay=1&muted=1&background=1" frameborder="0" allow="autoplay; fullscreen" allowFullScreen class="iframe_video"></iframe>
+							</div>
+							{% endif %}
+							{% endif %}
+							{% endif %}
+							{% endif %}
+						</div>
+						{% endif %}
+							<div class="slide_content cm_trns  pdlr15 cm_anima {% if item.animations.enable_animation %} {{ item.animations.animation_type }} {% endif %}" >
+								{% if item.heading %}
+								<div class="slide_title " {% if loop.first and item.animations.enable_animation %} data-aos="{{ item.animations.animation_type }}" {% endif %}>
+									<{{ item.select_slider_heading_type }}>
+									{{ item.heading }}
+									</{{ item.select_slider_heading_type }}>
+								</div>
+
+									{% endif %}
+									{% if item.content %}
+									<div class="slide_subtitle" {% if loop.first and item.animations.enable_animation %} data-aos="{{ item.animations.animation_type }}" {% endif %}>
+										{{ item.content }}
+									</div>
+									{% endif %}
+
+									{% if item.button_group %}
+									<div  {% if loop.first and item.animations.enable_animation %} data-aos="{{ item.animations.animation_type }}" {% endif %}>
+										{{ macros.buttonWithPopupGroup(item.button_group, false,'parent_index'~loop.index) }}
+									</div>
+									{% endif %}
+
+									</div>
+								</div>   
+							</div>
+							</li>
+						{% endfor %}
+						</ul>
+				</div>
+
+
+			{% if module.slider_setting.navigation_group.pagination_type == 'custom_nav' %}
+			<div class="page-center cm_pag {{ module.style.container.select_size }}">
+				<div class="cm_pagination_wr">
+					{% if module.slider_setting.navigation %}
+					<div class="splide__arrows">
+						<button class="splide__arrow splide__arrow--prev">
+							{{ module.slider_setting.navigation_group.previous_text }}
+						</button>
+						<span class="cm_pg_seprate">/</span>
+						<button class="splide__arrow splide__arrow--next">
+							{{ module.slider_setting.navigation_group.next_button_text }}
+						</button>
+					</div>
+					{% endif %}
+				</div>
+			</div>
+			{% endif %}
+		</div> 
+
+		{% for item in module.slides_group %}
+		{% if item.button_group %}
+		{{ macros.buttonWithPopupGroup(item.button_group, true,'parent_index'~loop.index) }}
+		{% endif %}
+		{% endfor %}
+	</div> 
+
+
+	{{ macros.sectionBackgroundStyle(name, module.style) }}
+	{{ macros.customContainer(name, module.style) }}
+	{% if module.style.content.select_color_theme == 'custom' %}
+	{% require_css %}
+	<style>
+
+		.brn_{{name}} {
+			margin-top: {{ module.style.spacing.spacing.margin.top.value }}{{ module.style.spacing.spacing.margin.top.units }};
+			margin-bottom: {{ module.style.spacing.spacing.margin.bottom.value }}{{ module.style.spacing.spacing.margin.bottom.units }};
+		}
+		.brn_{{name}} .slide_background {
+			padding-top: {{ module.style.spacing.spacing.padding.top.value }}{{ module.style.spacing.spacing.padding.top.units }};
+			padding-bottom: {{ module.style.spacing.spacing.padding.bottom.value }}{{ module.style.spacing.spacing.padding.bottom.units }};
+			padding-left: {{ module.style.spacing.spacing.padding.left.value }}{{ module.style.spacing.spacing.padding.left.units }};
+			padding-right: {{ module.style.spacing.spacing.padding.right.value }}{{ module.style.spacing.spacing.padding.right.units }};
+		}
+		{% if module.style.spacing.change_mobile_spacing %}
+		@media(max-width:768px){
+			.brn_{{name}} {
+				margin-top: {{ module.style.spacing.mobile_spacing.margin.top.value }}{{ module.style.spacing.mobile_spacing.margin.top.units }};
+				margin-bottom: {{ module.style.spacing.mobile_spacing.margin.bottom.value }}{{ module.style.spacing.mobile_spacing.margin.bottom.units }};
+			}
+			.brn_{{name}} .slide_background {
+				padding-top: {{ module.style.spacing.mobile_spacing.padding.top.value }}{{ module.style.spacing.mobile_spacing.padding.top.units }};
+				padding-bottom: {{ module.style.spacing.mobile_spacing.padding.bottom.value }}{{ module.style.spacing.mobile_spacing.padding.bottom.units }};
+				padding-left: {{ module.style.spacing.mobile_spacing.padding.left.value }}{{ module.style.spacing.mobile_spacing.padding.left.units }};
+				padding-right: {{ module.style.spacing.mobile_spacing.padding.right.value }}{{ module.style.spacing.mobile_spacing.padding.right.units }};
+			}
+		}
+		{% endif %}
+		.brn_{{name}} .number_bullets span.cm_dots_number,
+		.brn_{{name}} .cm_pagination_wr,
+		.brn_{{name}} .cm_pagination_wr h4 {
+			color:{{ macros.color(module.style.content.color) }};
+		}
+		.brn_{{name}}  .glide__bullets.number_bullets .glide__bullet:after{
+			background-color:{{ macros.color(module.style.content.color) }};
+		}
+	</style>
+	{% end_require_css %}
+	{% endif %}
+
+
+	{% set slider =  module.slider_setting %}
+	{% if module.slider_setting.select_slider_effect == "fade"%}
+	{% set type = "fade"%}
+	{% endif %}
+	{% if module.slider_setting.select_slider_effect == "slide"%}
+	{% set type = "loop"%}
+	{% endif %}
+
+
+	{% if module.slider_setting.navigation %}
+	{% if slider.navigation_group.pagination_type == "custom_nav"%}
+	{% set arrow = true%}
+	{% endif %}
+	{% if slider.navigation_group.pagination_type == "arrows"%}
+	{% set arrow = true%}
+	{% endif %}
+
+	{% else %}
+	{% set arrow = false%}
+	{% endif %}
+
+
+	{% if module.slider_setting.dots %}
+	{% if module.slider_setting.select_navigator_type == "square_bullets" or  module.slider_setting.select_navigator_type == "circle_bullets" %}
+	{% set dots = true%}
+	{% endif %}
+
+	{% if module.slider_setting.select_navigator_type == "number_bullets"%}
+	{% set dots = true%}
+	{% endif %}
+
+	{% else %}
+	{% set dots = false%}
+	{% endif %}
+
+	{% if module.slider_setting.loop %}
+	{% set rewind =  true %}
+	{% else %}
+	{% set rewind =  false %}
+	{% set type = "slide"%}
+	{% endif %}
+
+
+	{% if slider.loop == false %}
+	{% require_css %}
+	<style>
+		.{{name}} .splide__arrow--next[aria-label="Go to first slide"],
+		.{{name}} .splide__arrow--prev[aria-label="Go to last slide"] {
+			opacity: 0.5;
+			pointer-events: none;
+		}
+	</style>
+	{% end_require_css %}
+	{% endif %}
+
+	{% require_js %}
+	<script>
+		document.addEventListener( 'DOMContentLoaded', function ( ) {
+			var getNavClass = document.querySelector('.customPagination')
+
+			let splide{{gtename}} = new Splide('.{{name}} .splide',  {
+														  type   : "{{type}}", 
+														  perPage: 1 ,
+														  perMove :  1,
+														  rewind: {{slider.loop ? true : false }},
+														  interval: {{ slider.autoplay_speed * 1000 }},
+														  speed : 800,
+														  arrows :  {{arrow}},
+														  pagination :  {{dots}},
+														  autoplay : {{ slider.autoplay ? true : false }},
+														  focus : 0,
+														  drag:  true,
+														  rewind: {{rewind}},
+														  });
+
+		{% if module.slider_setting.dots %}
+		splide{{gtename}}.on( 'pagination:mounted', function ( getNavClass ) {
+			// You can add your class to the UL element
+			//       getNavClass.list.classList.add( 'splide__pagination--custom' );
+
+			// `items` contains all dot items
+			getNavClass.items.forEach( function ( item ) {
+				item.button.textContent = String( item.page + 1 );
+			} );
+		}); 
+		{% endif %}
+
+		splide{{gtename}}.mount();
+
+		
+
+
+		});
+	</script>
+	{% end_require_js %}
+
+
+{% if module.module_settings.background_on_container %}
+							<style>
+								.bnr_vid.iframe_banner_vid iframe{
+									-webkit-transform: scale(2.5);
+									transform: scale(2.5);
+								}
+							</style>
+							{% endif %}
+
+

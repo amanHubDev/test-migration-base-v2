@@ -1,0 +1,13 @@
+.gb_flex {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	align-items: center;
+}
+
+.primary-section .social-share {
+	margin-right: 10px;
+}
+.gb_flex .search {
+	margin-left: 10px; 
+}

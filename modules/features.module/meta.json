@@ -1,0 +1,27 @@
+{
+  "global" : false,
+  "content_types" : [ "LANDING_PAGE", "SITE_PAGE", "BLOG_LISTING", "BLOG_POST" ],
+  "icon" : "fontawesome-5.14.0:Check%20Square:SOLID",
+  "host_template_types" : [ "PAGE", "BLOG_POST", "BLOG_LISTING" ],
+  "module_id" : 169637784663,
+  "css_assets" : [ {
+    "autoload" : true,
+    "path" : "../../css/plugins/splide.css",
+    "name" : "splide.css"
+  } ],
+  "js_assets" : [ {
+    "autoload" : true,
+    "path" : "../../js/plugins/isotop.js",
+    "name" : "isotop.js"
+  }, {
+    "autoload" : true,
+    "path" : "../../js/plugins/parallax.js",
+    "name" : "parallax.js"
+  }, {
+    "autoload" : true,
+    "path" : "../../js/plugins/splide.js",
+    "name" : "splide.js"
+  } ],
+  "label" : "Features",
+  "is_available_for_new_content" : true
+}

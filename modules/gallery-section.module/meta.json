@@ -1,0 +1,35 @@
+{
+  "global" : false,
+  "content_types" : [ "LANDING_PAGE", "SITE_PAGE", "BLOG_LISTING", "BLOG_POST" ],
+  "icon" : "fontawesome-5.14.0:Images:SOLID",
+  "host_template_types" : [ "PAGE", "BLOG_LISTING", "BLOG_POST" ],
+  "module_id" : 169638581105,
+  "css_assets" : [ {
+    "autoload" : true,
+    "path" : "../../css/plugins/gLightBox.css",
+    "name" : "gLightBox.css"
+  }, {
+    "autoload" : true,
+    "path" : "../../css/plugins/splide.css",
+    "name" : "splide.css"
+  } ],
+  "js_assets" : [ {
+    "autoload" : true,
+    "path" : "../../js/plugins/parallax.js",
+    "name" : "parallax.js"
+  }, {
+    "autoload" : true,
+    "path" : "../../js/plugins/glightBox.js",
+    "name" : "glightBox.js"
+  }, {
+    "autoload" : true,
+    "path" : "../../js/plugins/isotop.js",
+    "name" : "isotop.js"
+  }, {
+    "autoload" : true,
+    "path" : "../../js/plugins/splide.js",
+    "name" : "splide.js"
+  } ],
+  "label" : "Gallery Section",
+  "is_available_for_new_content" : true
+}

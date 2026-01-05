@@ -1,0 +1,1118 @@
+{% import "../../macros/_macros.html" as macros %}  
+{% set imgPath =  get_asset_url('../../images/menu_img.png') %}
+
+<div class="multipurose_nav {{name}} dnd_padd stylechanges {{ module.advanced_customization.css_class_selector }}" {% if module.advanced_customization.css_id_selector %} id="{{ module.advanced_customization.css_id_selector }}"{% endif %}>
+  {# Default menu item classes #}
+  {{ macros.sectionSpacing(name, module.style) }}
+  {{ macros.customContainer(name, module.style) }}
+  <div class="page-center {{ module.style.container.select_size }}">
+    {% macro defaultItemClasses() %}
+    {{
+    {
+      'class': 'no-submenu menu-item hs-skip-lang-url-rewrite' 
+    }|xmlattr
+   }}
+    {% endmacro %}
+
+    {# Menu item classes if a menu item has a child menu #}
+
+    {% macro childClasses() %}
+    {{
+    {
+      'class': 'has-submenu menu-item hs-skip-lang-url-rewrite'
+    }|xmlattr
+   }}
+    {% endmacro %}
+
+    {# Menu item link attributes if the menu item is the current active page #}
+
+    {% macro activeNode() %}
+    {{
+    {
+      'class': 'menu-link active-item',
+      'aria-current': 'page'
+    }|xmlattr
+   }}
+    {% endmacro %}
+
+    {# Menu item link classes if menu item is the parent of the current active page #}
+
+    {% macro activeBranch() %}
+    {{
+    {
+      'class': 'menu-link active-branch'
+    }|xmlattr
+
+   }}
+    {% endmacro %}
+
+    {# Menu item link attribute if the menu item is set to open in a new window #}
+
+    {% macro linkTarget() %}
+    {{
+    {
+      'target': '_blank',
+      'rel': 'noopener'
+    }|xmlattr
+  }}
+    {% endmacro %}
+
+    {# Navigation menu item macro #}
+    {% macro link(node) %}
+
+    <li {{ childClasses() if node.children else defaultItemClasses() }} role="none">
+      {% if module.enable_mega_menu == "false"  %}
+      <a href="{{ node.url if node.url else 'javascript:;' }}" class="menu-link  menu__{{level}}" aria-haspopup="true" aria-expanded="false" role="menuitem" data-id="1" {{ activeBranch() if node.activeBranch }} {{ activeNode() if node.activeNode }} {{ linkTarget() if node.linkTarget }}>
+        <span>{{ node.label }}</span>
+        {% if node.children %}
+        <div class="arrow">
+          <svg xmlns="http://www.w3.org/2000/svg" width="11" height="7" viewBox="0 0 11 7" fill="none">
+            <path d="M4.91888 6.76113L0.242419 2.15319C-0.0808065 1.8347 -0.0808065 1.3197 0.242419 1.0046L1.01954 0.238867C1.34276 -0.0796225 1.86543 -0.0796225 2.18521 0.238867L5.5 3.50508L8.81479 0.238867C9.13801 -0.0796225 9.66068 -0.0796225 9.98046 0.238867L10.7576 1.0046C11.0808 1.32309 11.0808 1.83809 10.7576 2.15319L6.08112 6.76113C5.76477 7.07962 5.24211 7.07962 4.91888 6.76113Z" fill="#212429"></path>
+          </svg>
+        </div>
+        {% endif %}
+      </a>
+
+      {% if node.children %}
+      <div class="child-trigger new t3"><i></i></div>
+      {{ renderNavigation(node) }}
+      {% endif %}
+      {% endif %}
+
+      {#    mega menu   #}
+      {% set nodeLabel = node.label|lower|replace(' ','')|replace('-','') %}
+
+      {% if module.enable_mega_menu %}
+      {% if level > 1 %}  
+
+
+      <a href="{{ node.url if node.url else 'javascript:;' }}" class="menu-link  menu__{{level}}" aria-haspopup="true" aria-expanded="false" role="menuitem" data-id="2" {{ activeBranch() if node.activeBranch }} {{ activeNode() if node.activeNode }} {{ linkTarget() if node.linkTarget }}>
+        <span class="menu_link_text">{{ node.label }}</span>
+      </a>
+
+      {#
+   {% if module.mega_menu_content and module.include_mega_menu_content %}
+    <div class="child-trigger new t2 {% for item in module.mega_menu_content %}
+     {% if item.menu_label|lower|replace(' ','')|replace('-','') != nodeLabel and not node.children %} no_dropdown_item{% endif %}{% endfor %}"><i></i></div>
+    {% endif %}
+    #}
+
+
+      {% if module.mega_menu_content and module.include_mega_menu_content %}
+      {% set count = module.mega_menu_content|length %}
+      {#    start   #}
+      <div class="megaMenu_link_wrapper count{{count}}">
+        {% for item in module.mega_menu_content %}
+        {% set menulabel = item.menu_label|lower|replace(' ','')|replace('-','') %}
+        {% if  menulabel == nodeLabel  %}
+        <div class="megaMenu_link {% if item.select_content_type %}items_add {% endif %} imgPos_{{ module.module_settings.image_position }} {{item.select_content_type}}_ty {% if not item.content_group.image.src %}noContent_image {% endif %} withoutChecklevel level__{{level}}">
+
+          {#
+      <a href="{{ node.url if node.url else 'javascript:;' }}" class="menu-link  menu__{{level}}" data-id="2" {{ activeBranch() if node.activeBranch }} {{ activeNode() if node.activeNode }} {{ linkTarget() if node.linkTarget }}>
+        <span class="menu_link_text">{{ node.label }}</span>
+      </a>
+      #}
+
+          {# feed start #}
+          {% if item.select_content_type == "feed" %}
+
+          {#       {% if module.module_settings.image_position == "left" or module.module_settings.image_position == "right" %} #}
+          {#       {% else %} #}
+
+          {#       {% endif %} #}
+          {% if item.heading%}
+          <h4 class="feed_heading">
+            {{item.heading}}
+          </h4>
+          {% endif %}
+          <ul class="post_list">
+
+
+            {% set max_posts = item.blog_feed.feed_count %}<!-- Set the max number of recent posts to be output to the page here --> 
+            {% set rec_posts = [] %}
+
+            {% if  item.blog_feed.select_posts_type == "recent" %}
+            {% set rec_posts = rec_posts + blog_recent_posts(item.blog_feed.select_blog , max_posts) %}
+            {% endif %}
+
+            {% if item.blog_feed.select_posts_type == "pouplar" %}
+            {% set rec_posts = blog_popular_posts(item.blog_feed.select_blog, max_posts) %}
+            {% endif %}
+
+            {% set i = 0 %}
+            {% for post in rec_posts %}
+            <li class="post_item {% if not post.post_list_summary_featured_image and not item.blog_feed.featured_image %}no_image{% endif %}">
+              {% if content.absolute_url != post.absolute_url and i < max_posts %}  
+              {% if post.post_list_summary_featured_image and item.blog_feed.featured_image %}
+              <div class="img_box">
+                <a href="{{ post.absolute_url }}" class="menu-link  menu__{{level}}" data-id="3" >
+                  <div class="img_card" {% if module.module_settings.change_image_width %}style=" max-width: {{ module.module_settings.image_width }}px;"{% endif %}>
+                    <img src="{{ post.post_list_summary_featured_image }}" alt="Menu Image" >
+                  </div>
+                </a>
+              </div>
+              {% endif %}
+
+              {% if module.module_settings.image_position == "left" or module.module_settings.image_position == "right" %}
+              <div class="desc_link_col">
+                <a href="{{ post.absolute_url }}" class="menu-link  menu__{{level}}" data-id="4" >
+                  <span class="menu_link_text">{{ post.name }}</span>
+                </a>
+
+                {% if item.blog_feed.date or item.blog_feed.tags  %}
+                <div class="meta_tags">
+                  {% if item.blog_feed.date %}
+                  <span class="date">
+                    <a href="{{ post.absolute_url }}" class="menu-link post_date">
+                      {{ content.publish_date_local_time.strftime('%d %b, %Y') }}
+                    </a>
+                  </span>
+                  {% endif %}
+
+                  {% if item.blog_feed.tags %}
+                  <span class="tags">
+                    {% for tag in post.tag_list %}
+                    <a href="{{ blog_tag_url(item.blog_feed.select_blog, tag.slug) }}" class="menu-link post_tags">
+                      {{tag.name}}</a>{% if not loop.last %}, {% endif %}
+                    {% endfor %}
+                  </span>
+                  {% endif %}
+                </div>
+                {% endif %}
+                {% if item.blog_feed.description %}
+                <div class="description">
+                  <p>{{post.post_list_content|striptags|safe|truncatehtml(100, '...' , false) }}</p>
+                </div>
+                {% endif %}
+              </div>
+              {% else %}
+              {% endif %}
+              {% if module.module_settings.image_position == "left" or module.module_settings.image_position == "right" %}
+              {% else %}
+              <a href="{{ post.absolute_url }}" class="menu-link post_title">
+                <span class="menu_link_text">{{ post.name }}</span>
+              </a>
+              {% if item.blog_feed.date or item.blog_feed.tags  %}
+              <div class="meta_tags">
+                {% if item.blog_feed.date %}
+                <span class="date">
+                  <a href="{{ post.absolute_url }}" class="menu-link post_date">
+                    {{ content.publish_date_local_time.strftime('%d %b, %Y') }}
+                  </a>
+                </span>
+                {% endif %}
+
+                {% if item.blog_feed.tags %}
+                <span class="tags">
+                  {% for tag in post.tag_list %}
+                  <a href="{{ blog_tag_url(item.blog_feed.select_blog, tag.slug) }}" class="menu-link post_tags">
+                    {{tag.name}}</a>{% if not loop.last %}, {% endif %}
+                  {% endfor %}
+                </span>
+                {% endif %}
+              </div>
+              {% endif %}
+              <div class="description">
+                <p>{{post.post_list_content|striptags|safe|truncatehtml(100, '...' , false) }}</p>
+              </div>
+              {% endif %}
+            </li>
+            {#  #} 
+            {% endif %}
+
+            {% endfor %}
+          </ul>
+
+          {% endif %}
+          {# feed end #}
+
+          {# tag_list start #}
+          {% if item.select_content_type == "tag_list" %}
+          {#
+      <a href="{{ node.url if node.url else 'javascript:;' }}" class="menu-link  menu__{{level}}" data-id="2" {{ activeBranch() if node.activeBranch }} {{ activeNode() if node.activeNode }} {{ linkTarget() if node.linkTarget }}>
+        <span class="menu_link_text">{{ node.label }}</span>
+      </a>
+      #}
+
+          {% set my_tags = blog_tags(item.tag_list.select_blog, item.tag_list.count) %}
+          <div class="tags_lis">
+            {% for item2 in my_tags %}
+            <div class="tags_item">
+              <a href="{{ blog_tag_url(item.tag_list.select_blog, item2.slug) }}" class="menu-link tags_items  menu__{{level}}" data-id="2" {{ activeBranch() if node.activeBranch }} {{ activeNode() if node.activeNode }} {{ linkTarget() if node.linkTarget }}>
+                <span >{{ item2 }}</span>
+              </a>
+            </div>
+            {% endfor %} 
+          </div>
+          {% endif %}
+
+          {# tag_list end #}
+
+          {# content start #}
+          {% if item.select_content_type == "content" %}
+          {% if module.module_settings.image_position == "left" or module.module_settings.image_position == "right" %}
+          {% else %}
+          {#
+      <a href="{{ node.url if node.url else 'javascript:;' }}" class="menu-link  menu__{{level}}" data-id="2" {{ activeBranch() if node.activeBranch }} {{ activeNode() if node.activeNode }} {{ linkTarget() if node.linkTarget }}>
+        <span class="menu_link_text">{{ node.label }}</span>
+      </a>
+      #}
+          {% endif %}
+
+          {% if item.content_group.image.src %}
+          <div class="img_box">
+            {% set href = item.content_group.image_link.url.href %}
+            {% if item.content_group.image_link.url.type is equalto "EMAIL_ADDRESS" %}
+            {% set href = "mailto:" + href %}
+            {% endif %}
+            {% if  href %}
+            <a href="{{ href }}"
+               {% if item.content_group.image_link.open_in_new_tab %}target="_blank"{% endif %} class="menu-link  menu__{{level}}"
+               {% if item.content_group.image_link.rel %}rel="{{ item.content_group.image_link.rel }}"{% endif %}>        {% endif %}
+              <div class="img_card" {% if module.module_settings.change_image_width %}style=" max-width: {{ module.module_settings.image_width }}px;"{% endif %}>
+                <img src="{{ item.content_group.image.src }}" alt="Menu Image"  {{ sizeAttrs }}>
+              </div>
+              {% if  href %} </a>  {% endif %}
+          </div>
+          {% endif %}
+
+          {% if module.module_settings.image_position == "left" or module.module_settings.image_position == "right" %}
+          <div class="desc_link_col">
+            {#
+        <a href="{{ node.url if node.url else 'javascript:;' }}" class="menu-link  menu__{{level}}" data-id="4" {{ activeBranch() if node.activeBranch }} {{ activeNode() if node.activeNode }} {{ linkTarget() if node.linkTarget }}>
+          <span class="menu_link_text">{{ node.label }}</span>
+        </a>
+        #}
+            {% if item.content_group.content  %}
+            <div class="description">
+              {{ item.content_group.content }}
+            </div>
+            {% endif %}
+            {% if item.content_group.button_text  %}
+            <div class="menu_btn_wrap">
+              {% if item.content_group.select_button_type == "standard" or item.content_group.select_button_type == "simple_link" %}
+              {% set href = item.content_group.link.url.href %}
+              {% if item.content_group.link.url.type is equalto "EMAIL_ADDRESS" %}
+              {% set href = "mailto:" + href %}
+              {% endif %}
+              <a href="{{ href }}" {% if item.content_group.select_button_type == "simple_link" %}class="noLink"{% else %}class="hs-button button-primary"{% endif%}
+                 {% if item.content_group.link.open_in_new_tab %}target="_blank"{% endif %}
+                 {% if item.content_group.link.rel %}rel="{{ item.content_group.link.rel }}"{% endif %}
+                 > {{ item.content_group.button_text }}
+              </a>
+              {% else %}
+              {% cta guid="{{ item.content_group.cta_field }}" %}
+              {% endif %}
+            </div>
+            {% endif %}
+          </div>
+          {% else %}
+          {% endif %}
+
+          {% if module.module_settings.image_position == "left" or module.module_settings.image_position == "right" %}
+          {% else %}
+          {% if item.content_group.content  %}
+          <div class="description">
+            {{ item.content_group.content }}
+          </div>
+          {% endif %}
+          {% if item.content_group.button_text  %}
+          <div class="menu_btn_wrap">
+            {% if item.content_group.select_button_type == "standard" or item.content_group.select_button_type == "simple_link" %}
+            {% set href = item.content_group.link.url.href %}
+            {% if item.content_group.link.url.type is equalto "EMAIL_ADDRESS" %}
+            {% set href = "mailto:" + href %}
+            {% endif %}
+            <a href="{{ href }}" {% if item.content_group.select_button_type == "simple_link" %}class="noLink"{% else %}class="hs-button button-primary"{% endif%}
+               {% if item.content_group.link.open_in_new_tab %}target="_blank"{% endif %}
+               {% if item.content_group.link.rel %}rel="{{ item.content_group.link.rel }}"{% endif %}
+               > {{ item.content_group.button_text }}
+            </a>
+            {% else %}
+            {% cta guid="{{ item.content_group.cta_field }}" %}
+            {% endif %}
+          </div>
+          {% endif %}
+          {% endif %}
+
+          {% endif %}
+          {# content end #}
+        </div>
+        {% endif %}
+        {% endfor %}
+        {% if node.children %}
+        {{ renderNavigation(node) }}
+        {% endif %}
+      </div>
+      {#    ends   #}
+
+      {% else %}
+
+      {% if node.children %}
+      <div class="megaMenu_link_wrapper count{{count}}">
+        {{ renderNavigation(node) }}
+      </div>
+      {% endif %}
+
+      {% endif %}
+
+      {#
+    <a href="{{ node.url if node.url else 'javascript:;' }}" class="menu-link  menu__{{level}}" data-id="1" {{ activeBranch() if node.activeBranch }} {{ activeNode() if node.activeNode }} {{ linkTarget() if node.linkTarget }}><span>{{ node.label }}</span><div class="arrow"></div></a>
+    #}
+      {% else %}
+      {#    mega menu level 1  #}
+      <a href="{{ node.url if node.url else 'javascript:;' }}" class="menu-link  menu__{{level}}" aria-haspopup="true" aria-expanded="false" role="menuitem" data-id="5" {{ activeBranch() if node.activeBranch }} {{ activeNode() if node.activeNode }} {{ linkTarget() if node.linkTarget }}><span>{{ node.label }}</span>
+        {% if node.children %}
+        <div class="arrow">
+          <svg xmlns="http://www.w3.org/2000/svg" width="11" height="7" viewBox="0 0 11 7" fill="none">
+            <path d="M4.91888 6.76113L0.242419 2.15319C-0.0808065 1.8347 -0.0808065 1.3197 0.242419 1.0046L1.01954 0.238867C1.34276 -0.0796225 1.86543 -0.0796225 2.18521 0.238867L5.5 3.50508L8.81479 0.238867C9.13801 -0.0796225 9.66068 -0.0796225 9.98046 0.238867L10.7576 1.0046C11.0808 1.32309 11.0808 1.83809 10.7576 2.15319L6.08112 6.76113C5.76477 7.07962 5.24211 7.07962 4.91888 6.76113Z" fill="#212429"></path>
+          </svg>
+        </div>
+        {% endif %}
+      </a>
+
+      {% if node.children %}
+      <div class="child-trigger new t1 arrow">
+        <i></i>
+      </div>
+      {{ renderNavigation(node) }}
+      {% endif %}
+      {% endif %}
+      {# #}
+      {% endif %}
+
+
+    </li>
+    {% endmacro %}
+
+
+    {# mobile  #}
+
+
+
+
+
+    {# Navigation submenu macro #}
+
+    {% macro renderNavigation(menuTree) %}
+    {% set level = level + 1 %}
+    <ul class="submenu level-{{ level }}" role="menu">
+      {% for node in menuTree.children %}
+      {{ link(node) }}
+
+      {% set menuIndex = loop.index  %}
+
+      {% if menuIndex == module.logo_group.logo_position && level == 1 %} 
+      {% if module.logo_group.logo.src and module.include_logo %}
+      {% set href = module.logo_group.logo_link.url.href %}
+      {% if module.logo_group.logo_link.url.type is equalto "EMAIL_ADDRESS" %}
+      {% set href = "mailto:" + href %}
+      {% endif %}
+      <li class="custom-logo" >
+        {% if module.logo_group.include_link_on_logo %}<a href="{{ href }}"
+                                                          {% if module.logo_group.logo_link.open_in_new_tab %}target="_blank"{% endif %}
+                                                          {% if module.logo_group.logo_link.rel %}rel="{{ module.logo_group.logo_link.rel }}"{% endif %}
+                                                          >{% endif %}
+
+        <img src="{{ module.logo_group.logo.src }}" alt="logo" width="{{ module.logo_group.logo_width }}" {% if module.logo_group.change_mobile_logo_width %}class="dsk_logo"{% endif%}>
+
+        {% if module.logo_group.change_mobile_logo_width %}
+        <img src="{{ module.logo_group.logo.src }}" alt="logo" width="{{ module.logo_group.mobile_logo_width }}"class="mbl_logo">
+        {% endif %}
+
+        {% if module.logo_group.include_link_on_logo %}</a>{% endif %}
+      </li>
+      {% endif %}
+      {% endif %}
+
+
+      {% set button_position = module.button_position  %}
+
+      {% if menuIndex == button_position  && level == 1 %}
+      {% if module.include_button %}
+      {% if module.button_group %}
+      <li class="menu_btn_wrapp {{level}}-lev ">
+        <div class="btn_wrap" {% if module.module_settings.enable_animation %}  data-aos-delay="200" data-aos="{{ module.module_settings.animation_type }}"{% endif %}>
+          {{ macros.buttonWithPopupGroup(module.button_group, false,'bottom_sec') }}
+        </div>
+      </li>
+      {{ macros.buttonWithPopupGroup(module.button_group, true,'bottom_sec') }}
+      {% endif %}
+      {% endif %}
+      {% endif %}
+
+
+
+
+      {% endfor %}
+    </ul>
+    {% endmacro %}
+
+
+    {# Mobile #}
+
+
+
+    {# Main navigation wrapper #}
+
+    <div class="desk_nav">
+      <nav role="navigation" data-sitemap-name="default" data-menu-id="{{module.select_menu}}" aria-label="Navigation Menu" class="header__menu navigation-primary cmNav navCol{{ module.module_settings.select_columns_count_in_submenu }} {{module.style.border_options.select_border_position}} {% if module.enable_mega_menu %}megaMenuOn{% else %}noSubmenu{% endif %}">
+        {{ renderNavigation(menu(module.select_menu)) }}
+      </nav>
+    </div>
+
+    <div class="mob_nav">
+      {% if module.include_logo %}
+      {% if module.logo_group.logo.src %}
+      <div class="custom-logo" >
+        <a href="/">
+          <img src="{{ module.logo_group.logo.src }}" alt="logo" width="{{ module.logo_group.logo_width }}" {% if module.logo_group.change_mobile_logo_width %}class="dsk_logo"{% endif%}>
+          {% if module.logo_group.change_mobile_logo_width %}
+          <img src="{{ module.logo_group.logo.src }}" alt="logo" width="{{ module.logo_group.mobile_logo_width }}"class="mbl_logo">
+          {% endif %}
+
+        </a>
+      </div>
+      {% endif %}
+      {% endif %}
+      <nav role="mobile_navigation" data-sitemap-name="default" data-menu-id="{{module.select_menu}}" aria-label="Mobile Navigation Menu" class="navigation-primary cmNav {% if module.enable_mega_menu %}megaMenuOn{% else %}noSubmenu{% endif %}">
+        {{ renderNavigation(menu(module.select_menu)) }}
+      </nav>
+
+      <div class="mobile-trigger"><i></i></div>
+    </div>
+  </div>
+</div>
+
+
+
+{# color macro#}
+{% macro color(value) %}
+{% if value.color %}
+{% set colorhex = value.color|convert_rgb %}
+{% if value.opacity != null %}
+{% set coloropacity = value.opacity / 100 %}
+{% else %}
+{% set coloropacity = '1' %}
+{% endif %}
+rgba({{ colorhex }}, {{ coloropacity }})
+{% endif %}
+{% endmacro %}
+{# color macro#}
+
+
+
+{% require_css%}
+<style>
+
+  @media (min-width:768px) {
+
+    .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1{
+      justify-content:{{ module.style.select_menu_alignment }};
+    }
+
+  }
+
+  @media (max-width:767px) {
+
+    .{{name}}.multipurose_nav .mob_nav{
+      justify-content:{{ module.style.select_mobile_trigger_alignment }};
+    }
+
+    .{{name}}.multipurose_nav .mobile-trigger {
+      margin-left: 0;
+      margin-right: 0;
+    }
+
+  }
+
+
+  {% if module.style.select_menu_theme == "custom" %}
+
+  {% set cm_header_bg_color = color(module.style.menu_style.background_color) %}
+  {% set cm_header_link_size = color(module.style.menu_style.menu_link_font_size) %}
+  {% set cm_menu_link_color = color(module.style.menu_style.link_color) %}
+  {% set cm_menu_link_hover_color = color(module.style.menu_style.link_hover_color) %}
+  {% set cm_menu_link_hover_bg_color = color(module.style.menu_style.link_hover_background_color) %}
+  {% set cm_active_menu_link_color = color(module.style.menu_style.active_link_color) %}
+  {% set cm_child_menu_background_color = color(module.style.menu_style.child_link_background_color) %}
+  {% set cm_child_menu_link_color = color(module.style.menu_style.child_link_color) %}
+  {% set cm_child_menu_link_bg_hover_color = color(module.style.menu_style.child_link_background_hover_color) %}
+  {% set cm_child_menu_link_hover_color = color(module.style.menu_style.child_link_hover_color) %}
+  {% set cm_active_child_menu_link_color = color(module.style.menu_style.child_active_link_color) %}
+
+
+  .{{name}}.multipurose_nav .desc_link_col,
+  .{{name}}.multipurose_nav li > a {
+    font-size: {{cm_header_link_size}}px;
+  }
+  
+  {# Custom Menu style #}
+  .{{name}}.multipurose_nav{
+    background-color:{{cm_header_bg_color}};
+  }
+
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1>li>a{
+    color:{{cm_menu_link_color}};
+  }
+
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1>li>a svg path{
+    fill:{{cm_menu_link_color}};
+  }
+
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1>li>a:hover{
+    color:{{cm_menu_link_hover_color}};
+  }
+
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1>li>a:hover .arrow svg path{
+    fill:{{cm_menu_link_hover_color}};
+  }
+
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1>li>a.active-item{
+    color:{{cm_active_menu_link_color}};
+  }
+
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1>li>a.active-item .arrow svg path{
+    fill:{{cm_active_menu_link_color}};
+  }
+
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1 ul{
+    {% if theme.header.main_section.menu_sec.child_menu_background_color.opacity == 0 %}
+    background-color:#fff;
+    {% else %}
+    background-color:{{cm_child_menu_background_color}};
+    {% endif %}
+  }
+
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1 ul li>a{
+    color:{{cm_child_menu_link_color}};
+  }
+
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1 ul li>a .arrow svg path{
+    color:{{cm_child_menu_link_color}};
+	  fill:{{cm_child_menu_link_color}};
+  }
+
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1 ul li>a:hover{
+    color:{{cm_child_menu_link_hover_color}};
+  }
+
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1 ul li>a:not(.active-item):hover{
+    background-color:{{cm_child_menu_link_bg_hover_color}};
+  }
+
+
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1 ul li>a:hover .arrow svg path{
+    fill:{{cm_child_menu_link_hover_color}};
+	   color:{{cm_child_menu_link_hover_color}};
+  }
+
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1 ul li>a.active-item{
+    color:{{cm_active_child_menu_link_color}};
+  }
+
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1 ul li>a.active-item .arrow svg path{
+    fill:{{cm_active_child_menu_link_color}};
+	  color:{{cm_active_child_menu_link_color}};
+  }
+
+  {# end Custom Menu style #}
+
+  @media (max-width:767px) {
+
+    .{{name}}.multipurose_nav .mob_nav nav.navigation-primary.cmNav{
+      background-color:{{cm_header_bg_color}}; 
+    }
+
+  }
+
+
+  {% endif %}
+
+
+
+
+  .{{name}}.multipurose_nav.stylechanges .custom-logo{
+    width:{{ module.logo_group.logo_width }}px;
+  }
+
+  {% if module.logo_group.change_mobile_logo_width %}
+  @media(max-width:767px){
+    .{{name}}.multipurose_nav.stylechanges .custom-logo{
+      width:{{ module.logo_group.mobile_logo_width }}px;
+    }
+  }
+  {% endif %}
+
+
+  {# #}
+  .{{name}}.multipurose_nav.stylechanges .mobile-trigger{
+    color: rgba({{ module.style.menu_style.toggler_color.color|convert_rgb  }},{{ module.style.menu_style.toggler_color.opacity/100 }});
+    border-color: rgba({{ module.style.menu_style.toggler_color.color|convert_rgb  }},{{ module.style.menu_style.toggler_color.opacity/100 }});
+  }
+
+  .{{name}}.multipurose_nav.stylechanges:not(.mobile-open) .mobile-trigger:not(:hover) i,
+  .{{name}}.multipurose_nav.stylechanges:not(.mobile-open) .mobile-trigger:not(:hover) i:before,
+  .{{name}}.multipurose_nav.stylechanges:not(.mobile-open) .mobile-trigger:not(:hover) i:after,
+  .{{name}}.multipurose_nav.stylechanges .mobile-trigger:hover,
+  .{{name}}.multipurose_nav.stylechanges .mobile-trigger:not(:hover) i,
+  .{{name}}.multipurose_nav.stylechanges .mobile-trigger:not(:hover) i:before,
+  .{{name}}.multipurose_nav.stylechanges .mobile-trigger:not(:hover) i:after{
+    background-color: rgba({{ module.style.menu_style.toggler_color.color|convert_rgb  }},{{ module.style.menu_style.toggler_color.opacity/100 }});
+  }
+  {#
+  {% if module.style.background_options.change_child_menu_background_color %}
+  .{{name}}.multipurose_nav.stylechanges nav.navigation-primary.megaMenuOn ul.submenu.level-1 > li ul {
+    background-color: rgba({{ module.style.background_options.child_menu_background_color.color|convert_rgb  }},{{ module.style.background_options.child_menu_background_color.opacity/100 }});    
+  }
+  {% endif %}
+
+  {% if module.style.background_options.change_grandchild_menu_background_color %}
+  .{{name}}.multipurose_nav.stylechanges nav.navigation-primary.megaMenuOn ul.submenu.level-2 > li ul li   {
+    background-color: {{color(module.style.background_options.grandchild_menu_background_color)}}  
+  }
+
+  /*   .{{name}}.multipurose_nav nav.navigation-primary.megaMenuOn ul.submenu.level-3 .megaMenu_link:not(.content_ty) > ul.post_list li:hover,
+  .{{name}}.multipurose_nav nav.navigation-primary.megaMenuOn ul.submenu.level-3 .megaMenu_link:not(.content_ty) > *:not(.tags_lis):hover, */
+  .{{name}}.multipurose_nav.stylechanges nav.navigation-primary.megaMenuOn ul.submenu.level-2  li ul li > a:hover{
+    background-color: {{color(module.style.background_options.grand_child_menu_hover_background)}} ;
+  }
+
+
+  {% endif %}
+  #}
+  {# #}
+
+
+  {% if module.enable_mega_menu == false %}
+  @media(min-width:768px){
+    .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1 ul{
+      border:{{ module.menu_style.border_options.border_width }}px solid;
+      border-color: {{ color(module.menu_style.border_options.border_color) }};
+    }
+    .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1 ul > li:not(:last-child){
+      border-bottom-width: {{ module.style.menu_style.border_options.border_width }}px;
+      border-bottom-color: {{ color(module.style.menu_style.border_options.border_color) }};
+    }
+	  .{{name}}.multipurose_nav .navigation-primary ul ul li a {
+		  white-space: nowrap;
+	  }
+	  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1 ul li > a {
+    justify-content: space-between;
+}
+  }
+  {% endif %}
+
+
+
+  {#
+  @media(min-width:768px){
+    {% if module.style.background_options.change_child_menu_background_color %}
+    .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1 ul{
+      background-color:  {{color(module.style.background_options.child_menu_background_color)}}
+    }
+    {% endif %}
+
+    {% if module.style.background_options.change_child_menu_hover_background_color %}
+    .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1 ul li > a:hover,
+    .{{name}}.multipurose_nav nav.navigation-primary.megaMenuOn ul.submenu.level-2 .megaMenu_link:not(.content_ty) >  .tags_lis > a:hover{
+      background-color:  {{color(module.style.background_options.child_menu_hover_background_color)}}
+    }
+    {% endif %}
+
+    {% if module.style.background_options.change_grandchild_menu_background_color %}
+    .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-2 ul{
+      background-color:  {{color(module.style.background_options.grandchild_menu_background_color)}}
+    }
+    .{{name}}.multipurose_nav nav.navigation-primary.megaMenuOn ul.submenu.level-3 .megaMenu_link:not(.content_ty) >  .tags_lis > a:hover,
+    .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-2 ul li > a:hover{
+      background-color:  {{color(module.style.background_options.grand_child_menu_hover_background)}}
+    }
+    {% else %}
+
+    {% if module.style.background_options.change_child_menu_hover_background_color %}
+    .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-2 ul{
+      background-color:  {{color(module.style.background_options.child_menu_background_color)}}
+    }
+
+    .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-2 ul li > a:hover{
+      background-color:  {{color(module.style.background_options.child_menu_hover_background_color)}}
+    }
+    {% endif %}
+
+    {% endif %}
+
+  }
+#}
+
+
+
+  {#   {{ module.style.background_options.child_menu_background_color.color }}
+  {{ module.style.background_options.child_menu_background_color.opacity }}
+
+  <!-- HTML to show when checked -->
+  {% endif %}
+  {{ module.style.background_options.grandchild_menu_background_color.color }}
+  {{ module.style.background_options.grandchild_menu_background_color.opacity }}
+  {{ module.style.background_options.grand_child_menu_hover_background.color }}
+  {{ module.style.background_options.grand_child_menu_hover_background.opacity }}
+ #}
+  {# #}
+
+  {% if module.enable_mega_menu %}
+
+  @media(min-width:768px){
+
+    {% if module.style.menu_style.border_options.select_border_position == "outer" %}
+    .{{name}}.multipurose_nav.stylechanges  .navigation-primary.cmNav ul.submenu.level-1 > li > ul{
+      border: {{ module.style.menu_style.border_options.border_width }}px solid;
+      border-color: rgba({{ module.style.menu_style.border_options.border_color.color|convert_rgb  }},{{ module.style.menu_style.border_options.border_color.opacity/100 }});    
+    }
+    .{{name}}.multipurose_nav.stylechanges nav.navigation-primary.megaMenuOn ul.submenu.level-2 > li >.megaMenu_link:after{
+      content:none;  
+    }
+
+    .{{name}}.multipurose_nav nav.navigation-primary.megaMenuOn ul.submenu.level-2 > li {
+      border: 0;
+    }
+
+    {% endif %}
+
+	  
+	  
+	  
+	  
+	  
+	  
+
+    {% if module.style.menu_style.border_options.select_border_position == "in_between" %}
+    .{{name}}.multipurose_nav.stylechanges nav.navigation-primary.megaMenuOn ul.submenu.level-2 > li >.megaMenu_link:after{
+      content:none;  
+    }
+
+    .{{name}}.multipurose_nav.stylechanges  .navigation-primary.cmNav ul.submenu.level-1 > li > ul{
+      border: none;
+    }
+
+    .{{name}}.multipurose_nav.stylechanges nav.navigation-primary.megaMenuOn ul.submenu.level-2 > li {
+      border: {{ module.style.menu_style.border_options.border_width }}px solid;
+      border-color: rgba({{ module.style.menu_style.border_options.border_color.color|convert_rgb  }},{{ module.style.menu_style.border_options.border_color.opacity/100 }});    
+    }
+    {% endif %}
+
+	  
+	  
+	  
+	  
+	  
+	   {% if module.style.select_menu_theme == "custom" %}
+    .{{name}}.multipurose_nav.stylechanges .navigation-primary.cmNav ul.submenu.level-1 ul > li{
+      border-width: {{ module.style.menu_style.border_options.border_width }}px;
+	   border-color: rgba({{ module.style.menu_style.border_options.grandchild_menu_border_color.color|convert_rgb  }},{{ module.style.menu_style.border_options.grandchild_menu_border_color.opacity/100 }});  
+
+    }
+	  
+	  {% endif %}
+  }
+
+  @media(min-width:768px){
+    .{{name}}.multipurose_nav.stylechanges nav.navigation-primary.megaMenuOn ul.submenu.level-2 ul li:first-child {
+      border: 1px solid;
+		  {% if module.style.select_menu_theme == "custom" %}
+      border-color: rgba({{ module.style.menu_style.border_options.grandchild_menu_border_color.color|convert_rgb  }},{{ module.style.menu_style.border_options.grandchild_menu_border_color.opacity/100 }});  
+      border-top-width: {{ module.style.menu_style.border_options.grand_menu_border_width }}px;
+		 
+		 {% endif %}
+    }
+
+    .{{name}}.multipurose_nav.stylechanges nav.navigation-primary.megaMenuOn ul.submenu.level-2 ul li:not(:last-child) {
+      border-bottom-width: 0;
+    }
+
+    .{{name}}.multipurose_nav.stylechanges nav.navigation-primary.megaMenuOn ul.submenu.level-2 ul li {
+      border-width: 1px 0 0px 0;
+		  {% if module.style.select_menu_theme == "custom" %}
+      border-bottom-width: {{ module.style.menu_style.border_options.grand_menu_border_width }}px;
+      border-top-width: {{ module.style.menu_style.border_options.grand_menu_border_width }}px;
+      border-color: rgba({{ module.style.menu_style.border_options.grandchild_menu_border_color.color|convert_rgb  }},{{ module.style.menu_style.border_options.grandchild_menu_border_color.opacity/100 }});  
+      {% endif %}
+	  }
+  }
+
+
+  @media(max-width:767px){
+    .{{name}}.multipurose_nav.stylechanges .navigation-primary.cmNav li.has-submenu.menu-item.child-open>a, nav.navigation-primary.cmNav ul>li{
+      border-color: rgba({{ module.style.menu_style.border_options.grandchild_menu_border_color.color|convert_rgb  }},{{ module.style.menu_style.border_options.grandchild_menu_border_color.opacity/100 }}) !important;  
+    }
+
+    .{{name}}.multipurose_nav.stylechanges nav.navigation-primary.cmNav{
+      border-width: {{ module.style.menu_style.border_options.border_width }}px;    
+      border-color: rgba({{ module.style.menu_style.border_options.border_color.color|convert_rgb  }},{{ module.style.menu_style.border_options.border_color.opacity/100 }}); 
+    }
+
+    .{{name}}.multipurose_nav.stylechanges nav.navigation-primary.cmNav ul > li,
+    .{{name}}.multipurose_nav.stylechanges .navigation-primary.cmNav li.has-submenu.menu-item.child-open > a{
+      border-bottom-width: {{ module.style.menu_style.border_options.border_width }}px;    
+    }
+
+
+  }
+  {% endif %}
+
+  {% if module.module_settings.change_image_width %}
+  .{{name}}.multipurose_nav.stylechanges nav.navigation-primary.cmNav img {
+    width: {{ module.module_settings.image_width }}px;
+  }
+  {% endif %}
+
+</style>
+{% end_require_css%}
+
+{% if module.style.select_menu_theme == "theme" %}
+
+{% require_css%}
+<style>
+
+  {% set header_bg_color = color(theme.header.main_section.background_color) %}
+  {% set menu_link_color = color(theme.header.main_section.menu_sec.menu_link_color) %}
+  {% set menu_link_hover_color = color(theme.header.main_section.menu_sec.menu_link_hover_color) %}
+  {% set menu_link_hover_bg_color = color(theme.header.main_section.menu_sec.menu_link_hover_bg_color) %}
+  {% set active_menu_link_color = color(theme.header.main_section.menu_sec.active_menu_link_color) %}
+  {% set child_menu_background_color = color(theme.header.main_section.menu_sec.child_menu_background_color) %}
+  {% set child_menu_link_color = color(theme.header.main_section.menu_sec.child_menu_link_color) %}
+  {% set child_menu_link_hover_color = color(theme.header.main_section.menu_sec.child_menu_link_hover_color) %}
+  {% set active_child_menu_link_color = color(theme.header.main_section.menu_sec.active_child_menu_link_color) %}
+
+  {% set header_border_color = color(theme.header.main_section.border_color) %}
+
+  {% set header_box_color = color(theme.header.main_section.box_color) %}
+
+
+  .{{name}}.multipurose_nav.stylechanges .mobile-trigger{
+
+  }
+
+  .{{name}}.multipurose_nav{
+    background-color:{{header_bg_color}};
+  }
+
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1>li>a{
+    color:{{menu_link_color}};
+  }
+
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1>li>a svg path{
+    fill:{{menu_link_color}};
+	  color:{{menu_link_color}};
+  }
+
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1>li>a:hover{
+    color:{{menu_link_hover_color}};
+  }
+
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1>li>a:hover .arrow svg path{
+    fill:{{menu_link_hover_color}};
+	  color:{{menu_link_hover_color}};
+  }
+
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1>li>a.active-item{
+    color:{{active_menu_link_color}};
+  }
+
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1>li>a.active-item .arrow svg path{
+    fill:{{active_menu_link_color}};
+	  color:{{active_menu_link_color}};
+  }
+
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1 ul{
+    {% if theme.header.main_section.menu_sec.child_menu_background_color.opacity == 0 %}
+    background-color:#fff;
+    {% else %}
+    background-color:{{child_menu_background_color}};
+    {% endif %}
+  }
+
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1 ul li>a{
+    color:{{child_menu_link_color}};
+  }
+  
+  
+  .{{name}}.multipurose_nav .child-trigger i,
+  .{{name}}.multipurose_nav .child-trigger i:after{
+    color:{{child_menu_link_color}};
+    fill:{{child_menu_link_color}};
+    background-color:{{child_menu_link_color}};
+  }
+  
+
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1 ul li>a .arrow svg path{
+    color:{{child_menu_link_color}};
+	  fill:{{child_menu_link_color}};
+  }
+
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1 ul li>a:hover{
+    color:{{child_menu_link_hover_color}};
+	  fill:{{child_menu_link_hover_color}};
+  }
+
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1 ul li>a:hover .arrow svg path{
+    fill:{{child_menu_link_hover_color}};
+	  color:{{child_menu_link_hover_color}};
+  }
+
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1 ul li>a.active-item{
+    color:{{active_child_menu_link_color}};
+  }
+
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1 ul li>a.active-item .arrow svg path{
+    fill:{{active_child_menu_link_color}};
+	  color:{{active_child_menu_link_color}};
+  }
+
+
+  /*  */
+  /** optional bg color **/
+  {% set menu_linl_bg_color = color(theme.header.main_section.menu_sec.menu_link_bg_color) %}
+  {% set menu_linl_active_bg_color = color(theme.header.main_section.menu_sec.active_menu_bg_link_color) %}
+
+  {% set menu_linl_child_bg_color = color(theme.header.main_section.menu_sec.child_menu_link_bg_color) %}
+  {% set menu_linl_child_hover_bg_color = color(theme.header.main_section.menu_sec.child_menu_link_hover_bg_color) %}
+  {% set menu_linl_child_active_bg_color = color(theme.header.main_section.menu_sec.active_child_menu_link_color) %}
+  {% set menu_linl_child_menu_active_bg_color = color(theme.header.main_section.menu_sec.active_child_menu_bg_link_color) %}
+
+
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1>li>a {
+    {% if theme.header.main_section.menu_sec.menu_link_bg_color && theme.header.main_section.menu_sec.menu_link_bg_color.opacity > 0 %}
+    padding: 10px;
+    {% endif %}
+    background-color: {{ menu_linl_bg_color }};
+  }
+
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1>li>a:hover {
+    {% if theme.header.main_section.menu_sec.menu_link_hover_bg_color && theme.header.main_section.menu_sec.menu_link_hover_bg_color.opacity > 0 %}
+    padding: 10px;
+    {% endif %}
+    background-color: {{ menu_link_hover_bg_color }};
+  }
+
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1>li>a.active-item{
+    {% if theme.header.main_section.menu_sec.active_menu_bg_link_color && theme.header.main_section.menu_sec.active_menu_bg_link_color.opacity > 0 %}
+    padding: 10px;
+    {% endif %}
+    background-color: {{ menu_linl_active_bg_color }};
+  }
+
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1 ul li a:not(.hs-button) {
+    {% if theme.header.main_section.menu_sec.child_menu_link_bg_color.opacity == 0 %}
+    background-color: #fff;
+    {% else %}
+    background-color: {{ menu_linl_child_bg_color }};
+    {% endif  %}
+  }
+  
+  .{{name}}.multipurose_nav .navigation-primary.cmNav .megaMenu_link_wrapper {
+    {% if theme.header.main_section.menu_sec.child_menu_link_bg_color.opacity == 0 %}
+    background-color: #fff;
+    {% else %}
+    background-color: {{ menu_linl_child_bg_color }};
+    {% endif  %}
+  }
+  
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1 ul li>a:hover {
+    background-color: {{ menu_linl_child_hover_bg_color }};
+  }
+
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1 ul li>a.active-item{
+    background-color: {{ menu_linl_child_menu_active_bg_color }};
+  }
+
+
+  .{{name}}.multipurose_nav .feed_heading,
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1 ul a.menu-link,
+  .{{name}}.multipurose_nav .navigation-primary.cmNav ul.submenu.level-1 ul .meta_tags *,
+  .{{name}}.multipurose_nav .description *{
+    color:{{child_menu_link_color}};
+  }
+
+  .{{name}}.multipurose_nav .desc_link_col,
+  .{{name}}.multipurose_nav li > a {
+    font-size: {{theme.header.main_section.menu_sec.menu_font_size}}px;
+  }
+  
+
+  
+  /*  Menu Button  */
+
+  {% set hdr_button_bg_color = color(theme.header.main_section.buttons.primary_btn.background_color) %}
+  {% set hdr_button_hover_bg_color = color(theme.header.main_section.buttons.primary_btn.background_hover_color) %}
+  {% set hdr_button_font_color = color(theme.header.main_section.buttons.primary_btn.text_color) %}
+  {% set hdr_button_hover_font_color = color(theme.header.main_section.buttons.primary_btn.text_hover_color) %}
+  {% set hdr_button_border_width = theme.header.main_section.buttons.primary_btn.border_width ~ 'px' %}
+  {% set hdr_button_border_color = color(theme.header.main_section.buttons.primary_btn.border_color) %}
+  {% set hdr_button_hover_border_color = color(theme.header.main_section.buttons.primary_btn.border_hover_color) %}
+  {% set hdr_button_corner_radius = theme.header.main_section.buttons.primary_btn.border_radius ~ 'px' %}
+  {% set hdr_button_spacing = theme.header.main_section.buttons.primary_btn.vertical_padding ~ 'px' ~ ' ' ~ theme.header.main_section.buttons.primary_btn.horizontal_padding ~ 'px' %}
+
+  .{{name}}.multipurose_nav .hs-button{
+    background-color: {{ hdr_button_bg_color }};
+    border-width: {{ hdr_button_border_width }};
+    border-color: {{hdr_button_border_color}};
+    border-radius: {{ hdr_button_corner_radius }};
+    color: {{ hdr_button_font_color }};
+    padding: {{ hdr_button_spacing }};
+  }
+
+
+  .{{name}}.multipurose_nav .hs-button:hover,
+  .{{name}}.multipurose_nav .hs-button:hover{
+  background-color: {{hdr_button_hover_bg_color}};
+  color: {{ hdr_button_hover_font_color }};
+  border-color: {{hdr_button_hover_border_color}};
+}
+
+  @media(min-width:992px){
+    .{{name}}.multipurose_nav .hs-button{
+      padding : {{theme.header.main_section.buttons.primary_btn.vertical_padding * 0.80952380952 }}px {{theme.header.main_section.buttons.primary_btn.horizontal_padding * 0.5 }}px 
+    }
+  }
+  
+  
+  /*  Secondary Button  */
+
+  {% set hdr_button_sec_bg_color = color(theme.header.main_section.buttons.sec_btn.background_color) %}
+  {% set hdr_button_sec_hover_bg_color = color(theme.header.main_section.buttons.sec_btn.background_hover_color) %}
+  {% set hdr_button_sec_font_color = color(theme.header.main_section.buttons.sec_btn.text_color) %}
+  {% set hdr_button_sec_hover_font_color = color(theme.header.main_section.buttons.sec_btn.text_hover_color) %}
+  {% set hdr_button_sec_border_width = theme.header.main_section.buttons.sec_btn.border_width ~ 'px' %}
+  {% set hdr_button_sec_border_color = color(theme.header.main_section.buttons.sec_btn.border_color) %}
+  {% set hdr_button_sec_hover_border_color = color(theme.header.main_section.buttons.sec_btn.border_hover_color) %}
+  {% set hdr_button_sec_corner_radius = theme.header.main_section.buttons.sec_btn.border_radius ~ 'px' %}
+  {% set hdr_button_sec_spacing = theme.header.main_section.buttons.sec_btn.vertical_padding ~ 'px' ~ ' ' ~ theme.header.main_section.buttons.sec_btn.horizontal_padding ~ 'px' %}
+
+
+  .{{name}}.multipurose_nav .hs-sec-btn {
+    background-color:  {{hdr_button_sec_bg_color}};
+    border-width: {{ hdr_button_sec_border_width }};
+    border-color: {{hdr_button_sec_border_color}};
+    border-radius: {{ hdr_button_sec_corner_radius }};
+    color: {{ hdr_button_sec_font_color }};
+    padding: {{ hdr_button_sec_spacing }};
+  }
+
+  .{{name}}.multipurose_nav .hs-sec-btn:hover,
+  .{{name}}.multipurose_nav .hs-sec-btn:focus{
+    background-color:  {{hdr_button_sec_hover_bg_color}};
+    border-color: {{hdr_button_sec_hover_border_color}};
+    color: {{ hdr_button_sec_hover_font_color }};
+  }
+
+  @media(min-width:992px){
+    .{{name}}.multipurose_nav .hs-sec-btn {
+      padding : {{theme.header.main_section.buttons.sec_btn.vertical_padding * 0.80952380952 }}px {{theme.header.main_section.buttons.sec_btn.horizontal_padding * 0.5 }}px 
+    }
+  }
+  
+
+</style>
+{% end_require_css%}
+
+{% endif %}
